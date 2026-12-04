@@ -1,0 +1,25 @@
+# Python virtual environments & bytecode caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & Environment Variables (NEVER push to GitHub)
+.env
+.env.*
+!.env.example
+backend/admin_credentials.json
+
+# Internal Team Documentation & Word Guides (kept locally, excluded from GitHub)
+docs/
+
+# Generated runtime artifacts & OS clutter
+static/
+backend/data/*.tmp
+.DS_Store
+Thumbs.db
+*.log

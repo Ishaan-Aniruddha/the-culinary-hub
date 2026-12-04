@@ -1,0 +1,2189 @@
+{
+  "counter": 101,
+  "dishes": {
+    "dish_001": {
+      "id": "dish_001",
+      "name": "Smoky Paneer Tikka",
+      "price": 290.0,
+      "description": "Char-grilled cottage cheese cubes marinated in hung curd, Kashmiri chili, and roasted cumin, served with mint chutney.",
+      "dietary_type": "Veg",
+      "category": "Starters",
+      "ingredients": [
+        "Paneer",
+        "Greens"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "6 pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "paneer_tikka.jpg",
+      "created_at": "2026-12-04T11:33:33+00:00",
+      "updated_at": "2026-12-04T16:41:31+00:00",
+      "highlights": [
+        "Must Try"
+      ]
+    },
+    "dish_002": {
+      "id": "dish_002",
+      "name": "Tandoori Chicken Wings",
+      "price": 340.0,
+      "description": "Juicy clay-oven roasted chicken wings glazed in spiced yogurt marinade with charred lemon and pickled onions.",
+      "dietary_type": "Non-Veg",
+      "category": "Starters",
+      "ingredients": [
+        "Chicken"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Spicy",
+      "serving_info": "8 wings",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "tandoori_chicken_wings.jpg",
+      "created_at": "2026-12-04T11:33:33+00:00",
+      "updated_at": "2026-12-04T11:33:33+00:00",
+      "highlights": []
+    },
+    "dish_003": {
+      "id": "dish_003",
+      "name": "Kashmiri Mutton Rogan Josh",
+      "price": 520.0,
+      "description": "Slow-braised tender mutton simmered in aromatic fennel, ginger, and rich Kashmiri red chili gravy.",
+      "dietary_type": "Non-Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mutton"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "mutton_rogan_josh.jpg",
+      "created_at": "2026-12-04T11:33:33+00:00",
+      "updated_at": "2026-12-04T11:33:33+00:00",
+      "highlights": [
+        "Chef's Special"
+      ]
+    },
+    "dish_004": {
+      "id": "dish_004",
+      "name": "Truffle Mushroom Alfredo Pasta",
+      "price": 380.0,
+      "description": "Al dente fettuccine tossed with sautéed button and cremini mushrooms in silky parmesan cream sauce.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mushroom",
+        "Cheese",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Italian",
+      "spice_level": "Mild",
+      "serving_info": "Regular bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "mushroom_alfredo_pasta.jpg",
+      "created_at": "2026-12-04T11:33:33+00:00",
+      "updated_at": "2026-12-04T11:33:33+00:00",
+      "highlights": []
+    },
+    "dish_005": {
+      "id": "dish_005",
+      "name": "Herb Egg Shakshuka",
+      "price": 240.0,
+      "description": "Farm-fresh eggs gently poached in spiced roasted tomato and bell pepper skillet sauce, finished with fresh herbs.",
+      "dietary_type": "Non-Veg",
+      "category": "Starters",
+      "ingredients": [
+        "Egg",
+        "Greens"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "Medium",
+      "serving_info": "2 eggs + sourdough",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "egg_shakshuka.jpg",
+      "created_at": "2026-12-04T11:33:33+00:00",
+      "updated_at": "2026-12-04T11:33:33+00:00",
+      "highlights": []
+    },
+    "dish_006": {
+      "id": "dish_006",
+      "name": "Garden Greens & Burrata Salad",
+      "price": 310.0,
+      "description": "Crisp arugula, baby spinach, heirloom cherry tomatoes, and creamy Italian burrata drizzled with aged balsamic.",
+      "dietary_type": "Veg",
+      "category": "Salads",
+      "ingredients": [
+        "Greens",
+        "Cheese"
+      ],
+      "cuisine": "Italian",
+      "spice_level": "None",
+      "serving_info": "Large bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "greens_burrata_salad.jpg",
+      "created_at": "2026-12-04T11:33:33+00:00",
+      "updated_at": "2026-12-04T11:33:33+00:00",
+      "highlights": [
+        "Must Try"
+      ]
+    },
+    "dish_007": {
+      "id": "dish_007",
+      "name": "Classic Tiramisu",
+      "price": 280.0,
+      "description": "Espresso-soaked savoiardi layered with whipped mascarpone cream and dusted with dark Dutch cocoa.",
+      "dietary_type": "Veg",
+      "category": "Desserts",
+      "ingredients": [
+        "Dairy",
+        "Chocolate / Sweet"
+      ],
+      "cuisine": "Italian",
+      "spice_level": "None",
+      "serving_info": "1 slice",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "classic_tiramisu.jpg",
+      "created_at": "2026-12-04T11:33:33+00:00",
+      "updated_at": "2026-12-04T11:33:33+00:00",
+      "highlights": []
+    },
+    "dish_008": {
+      "id": "dish_008",
+      "name": "Mint Cucumber Cooler",
+      "price": 160.0,
+      "description": "Chilled sparkling refresher muddled with garden mint, crisp cucumber ribbons, lime zest, and rock salt.",
+      "dietary_type": "Veg",
+      "category": "Beverages",
+      "ingredients": [
+        "Greens",
+        "Fruits"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "350 ml",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "mint_cucumber_cooler.jpg",
+      "created_at": "2026-12-04T11:33:33+00:00",
+      "updated_at": "2026-12-04T11:33:33+00:00",
+      "highlights": []
+    },
+    "dish_009": {
+      "id": "dish_009",
+      "name": "Royal Indian Feast Combo",
+      "price": 649.0,
+      "description": "Complete chef's platter pairing butter chicken, smoky paneer tikka, masala egg curry, garlic naan, and jeera rice.",
+      "dietary_type": "Non-Veg",
+      "category": "Combos",
+      "ingredients": [
+        "Chicken",
+        "Paneer",
+        "Egg"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "royal_indian_feast_combo.jpg",
+      "created_at": "2026-12-04T11:33:33+00:00",
+      "updated_at": "2026-12-04T11:33:33+00:00",
+      "highlights": [
+        "Chef's Special"
+      ]
+    },
+    "dish_010": {
+      "id": "dish_010",
+      "name": "Smoked Oak Old Fashioned",
+      "price": 490.0,
+      "description": "Small-batch bourbon stirred over hand-cut crystal ice with aromatic bitters, demerara syrup, and flamed orange peel.",
+      "dietary_type": "Veg",
+      "category": "Liquors",
+      "ingredients": [
+        "Spirits"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "60 ml pour",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "smoked_old_fashioned.jpg",
+      "created_at": "2026-12-04T11:33:33+00:00",
+      "updated_at": "2026-12-04T11:33:33+00:00",
+      "highlights": []
+    },
+    "dish_011": {
+      "id": "dish_011",
+      "name": "Thai Green Curry with Jasmine Rice",
+      "price": 390.0,
+      "description": "Fragrant coconut milk green curry simmered with Thai basil, kaffir lime leaves, bamboo shoots, and crisp vegetables, served with steamed jasmine rice.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Greens",
+        "Mixed Veg"
+      ],
+      "cuisine": "Thai",
+      "spice_level": "Medium",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "thai_green_curry.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": []
+    },
+    "dish_012": {
+      "id": "dish_012",
+      "name": "Crispy Veg Spring Rolls",
+      "price": 230.0,
+      "description": "Golden fried Chinese pastry rolls packed with wok-tossed cabbage, carrots, glass noodles, and scallions, paired with sweet chilli dip.",
+      "dietary_type": "Veg",
+      "category": "Appetisers",
+      "ingredients": [
+        "Mixed Veg",
+        "Greens"
+      ],
+      "cuisine": "Chinese",
+      "spice_level": "Mild",
+      "serving_info": "4 rolls",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "chinese_spring_rolls.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": []
+    },
+    "dish_013": {
+      "id": "dish_013",
+      "name": "Chilli Garlic Hakka Noodles",
+      "price": 270.0,
+      "description": "Smoky wok-tossed noodles with julienned bell peppers, spring onions, roasted garlic, and soy chilli glaze.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mixed Veg",
+        "Greens",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Chinese",
+      "spice_level": "Medium",
+      "serving_info": "Large bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "hakka_noodles.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": [
+        "Must Try"
+      ]
+    },
+    "dish_014": {
+      "id": "dish_014",
+      "name": "Salmon & Ebi Nigiri Platter",
+      "price": 540.0,
+      "description": "Hand-pressed sushi rice topped with torched salmon, sweet ebi prawn, crab stick, and tamago, served with wasabi and pickled ginger.",
+      "dietary_type": "Non-Veg",
+      "category": "Appetisers",
+      "ingredients": [
+        "Seafood"
+      ],
+      "cuisine": "Japanese",
+      "spice_level": "Mild",
+      "serving_info": "8 pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "japanese_sushi.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": [
+        "Must Try"
+      ]
+    },
+    "dish_015": {
+      "id": "dish_015",
+      "name": "Shiitake Vegetable Ramen Bowl",
+      "price": 440.0,
+      "description": "Steaming umami miso-mushroom broth loaded with springy ramen noodles, seared shiitake mushrooms, bok choy, and scallions.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mushroom",
+        "Greens",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Japanese",
+      "spice_level": "Medium",
+      "serving_info": "Regular bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "japanese_veg_ramen.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": [
+        "Best Seller"
+      ]
+    },
+    "dish_016": {
+      "id": "dish_016",
+      "name": "Wood-Fired Margherita Pizza",
+      "price": 360.0,
+      "description": "Hand-stretched Neapolitan sourdough crust baked blistered and crisp with San Marzano tomato sauce, fior di latte mozzarella, and olive oil.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Cheese",
+        "Greens"
+      ],
+      "cuisine": "Italian",
+      "spice_level": "None",
+      "serving_info": "10-inch pizza",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "italian_margherita.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": [
+        "Best Seller"
+      ]
+    },
+    "dish_017": {
+      "id": "dish_017",
+      "name": "Tomato Basil Bruschetta",
+      "price": 240.0,
+      "description": "Crisp garlic-rubbed ciabatta slices paired with vine-ripened tomato, sweet basil, extra-virgin olive oil, and balsamic salsa.",
+      "dietary_type": "Veg",
+      "category": "Appetisers",
+      "ingredients": [
+        "Greens",
+        "Mixed Veg"
+      ],
+      "cuisine": "Italian",
+      "spice_level": "None",
+      "serving_info": "6 pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "italian_bruschetta.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": []
+    },
+    "dish_018": {
+      "id": "dish_018",
+      "name": "Shorshe Ilish (Mustard Hilsa)",
+      "price": 580.0,
+      "description": "Iconic Bengali delicacy of tender Hilsa fish steaks gently poached in pungent stone-ground mustard, turmeric, green chilli, and cold-pressed mustard oil.",
+      "dietary_type": "Non-Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Seafood"
+      ],
+      "cuisine": "Bengali",
+      "spice_level": "Medium",
+      "serving_info": "2 fish steaks",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "bengali_shorshe_ilish.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": [
+        "Chef's Special"
+      ]
+    },
+    "dish_019": {
+      "id": "dish_019",
+      "name": "Bengali Beguni & Kasundi",
+      "price": 190.0,
+      "description": "Thinly sliced eggplant dipped in spiced gram-flour batter with kalonji seeds, fried crisp and golden, served with tangy Bengali mustard kasundi.",
+      "dietary_type": "Veg",
+      "category": "Appetisers",
+      "ingredients": [
+        "Mixed Veg"
+      ],
+      "cuisine": "Bengali",
+      "spice_level": "Mild",
+      "serving_info": "6 fritters",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "bengali_beguni.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": []
+    },
+    "dish_020": {
+      "id": "dish_020",
+      "name": "Litti Chokha with Desi Ghee",
+      "price": 260.0,
+      "description": "Char-roasted whole-wheat dough balls stuffed with spiced roasted gram flour (sattu), dipped in desi ghee and paired with smoky roasted brinjal-tomato chokha.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mixed Veg",
+        "Greens",
+        "Dairy"
+      ],
+      "cuisine": "Bihari",
+      "spice_level": "Medium",
+      "serving_info": "3 litti + chokha",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "bihari_litti_chokha.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": []
+    },
+    "dish_021": {
+      "id": "dish_021",
+      "name": "Champaran Mutton Handi Pulao",
+      "price": 550.0,
+      "description": "Slow-cooked Bihari earthen-pot spiced mutton layered with fragrant basmati rice, caramelized onions, whole garlic pods, and fresh coriander.",
+      "dietary_type": "Non-Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mutton"
+      ],
+      "cuisine": "Bihari",
+      "spice_level": "Spicy",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "bihari_champaran_mutton.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": [
+        "Must Try"
+      ]
+    },
+    "dish_022": {
+      "id": "dish_022",
+      "name": "Crispy Nachos & Fresh Guacamole",
+      "price": 290.0,
+      "description": "Homemade salted corn tortilla chips served alongside chunky avocado guacamole, pico de gallo tomato salsa, fresh jalapeno, and lime.",
+      "dietary_type": "Veg",
+      "category": "Appetisers",
+      "ingredients": [
+        "Mixed Veg",
+        "Greens"
+      ],
+      "cuisine": "Mexican",
+      "spice_level": "Mild",
+      "serving_info": "Sharing platter",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "mexican_nachos.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": []
+    },
+    "dish_023": {
+      "id": "dish_023",
+      "name": "Sizzling Chicken Street Tacos",
+      "price": 350.0,
+      "description": "Warm soft corn tortillas filled with flame-grilled spiced chicken, diced white onions, fresh cilantro, radish, charred lime, and house salsa.",
+      "dietary_type": "Non-Veg",
+      "category": "Starters",
+      "ingredients": [
+        "Chicken",
+        "Greens"
+      ],
+      "cuisine": "Mexican",
+      "spice_level": "Medium",
+      "serving_info": "3 tacos",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "mexican_chicken_tacos.jpg",
+      "created_at": "2026-12-04T11:45:22+00:00",
+      "updated_at": "2026-12-04T11:45:22+00:00",
+      "highlights": []
+    },
+    "dish_024": {
+      "id": "dish_024",
+      "name": "Chilli Paneer Dry",
+      "price": 280.0,
+      "description": "Wok-tossed crispy cottage cheese cubes glazed with soy, roasted garlic, green chillies, onions, and crunchy bell peppers.",
+      "dietary_type": "Veg",
+      "category": "Starters",
+      "ingredients": [
+        "Paneer",
+        "Greens"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Spicy",
+      "serving_info": "8 pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "chilli_paneer_dry.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Best Seller"
+      ]
+    },
+    "dish_025": {
+      "id": "dish_025",
+      "name": "Crispy Honey Chilli Potato",
+      "price": 220.0,
+      "description": "Golden fried potato fingers coated in sweet-and-spicy chilli honey glaze, toasted sesame seeds, and spring onions.",
+      "dietary_type": "Veg",
+      "category": "Starters",
+      "ingredients": [
+        "Mixed Veg"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Medium",
+      "serving_info": "Regular plate",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "honey_chilli_potato.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Best Seller"
+      ]
+    },
+    "dish_026": {
+      "id": "dish_026",
+      "name": "Veg Gobi Manchurian Dry",
+      "price": 240.0,
+      "description": "Crunchy battered cauliflower and vegetable florets tossed in fiery ginger-garlic Manchurian sauce and fresh scallions.",
+      "dietary_type": "Veg",
+      "category": "Starters",
+      "ingredients": [
+        "Mixed Veg",
+        "Greens"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Medium",
+      "serving_info": "10 pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "veg_manchurian_dry.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_027": {
+      "id": "dish_027",
+      "name": "Crispy Baby Corn Salt & Pepper",
+      "price": 250.0,
+      "description": "Crisp batter-fried baby corn tossed with crushed black pepper, caramelized garlic, chilli flakes, and spring onion greens.",
+      "dietary_type": "Veg",
+      "category": "Starters",
+      "ingredients": [
+        "Mixed Veg",
+        "Greens"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Medium",
+      "serving_info": "Regular bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "crispy_corn_pepper.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T17:14:15+00:00",
+      "highlights": [
+        "Best Seller"
+      ]
+    },
+    "dish_028": {
+      "id": "dish_028",
+      "name": "Crispy Chicken Lollipop",
+      "price": 320.0,
+      "description": "Frenched chicken drumettes marinated in red chilli, ginger, and five-spice, fried crisp and served with fiery Schezwan chutney.",
+      "dietary_type": "Non-Veg",
+      "category": "Starters",
+      "ingredients": [
+        "Chicken"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Spicy",
+      "serving_info": "6 pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "chicken_lollipop.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Best Seller"
+      ]
+    },
+    "dish_029": {
+      "id": "dish_029",
+      "name": "Dragon Chilli Chicken",
+      "price": 330.0,
+      "description": "Tender fried chicken strips stir-fried over high flame with red chillies, capsicum, onions, and smoky garlic soy sauce.",
+      "dietary_type": "Non-Veg",
+      "category": "Starters",
+      "ingredients": [
+        "Chicken",
+        "Greens"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Spicy",
+      "serving_info": "8 pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "dragon_chilli_chicken.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Must Try"
+      ]
+    },
+    "dish_030": {
+      "id": "dish_030",
+      "name": "Hyderabadi Chicken Dum Biryani",
+      "price": 420.0,
+      "description": "Aromatic aged basmati rice and saffron-marinated spiced chicken slow-cooked under dum seal with fried onions, mint, and boiled egg, served with raita.",
+      "dietary_type": "Non-Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Chicken",
+        "Egg",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "hyderabadi_chicken_biryani.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_031": {
+      "id": "dish_031",
+      "name": "Lucknowi Awadhi Mutton Biryani",
+      "price": 510.0,
+      "description": "Fragrant Awadhi-style slow-braised tender mutton layered with kewra-scented basmati rice, caramelized onions, and whole garam masala.",
+      "dietary_type": "Non-Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mutton",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Mild",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "lucknowi_mutton_biryani.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_032": {
+      "id": "dish_032",
+      "name": "Kolkata Chicken & Egg Biryani",
+      "price": 410.0,
+      "description": "Signature Kolkata biryani delicately perfumed with rose water and saffron, featuring juicy chicken, spiced golden potato, and a boiled egg.",
+      "dietary_type": "Non-Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Chicken",
+        "Egg",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Bengali",
+      "spice_level": "Mild",
+      "serving_info": "Serves 1-2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "kolkata_chicken_biryani.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Best Seller"
+      ]
+    },
+    "dish_033": {
+      "id": "dish_033",
+      "name": "Subz Paneer Dum Biryani",
+      "price": 340.0,
+      "description": "Long-grain saffron basmati rice layered with grilled paneer cubes, seasonal garden vegetables, mint, and caramelized onions, served with burhani raita.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Paneer",
+        "Mixed Veg",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "veg_paneer_biryani.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_034": {
+      "id": "dish_034",
+      "name": "Kosha Mangsho (Bengali Mutton)",
+      "price": 540.0,
+      "description": "Iconic slow-braised Bengali dark mutton curry caramelized with mustard oil, whole spices, yogurt, and slow-fried onions until fall-off-the-bone tender.",
+      "dietary_type": "Non-Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mutton"
+      ],
+      "cuisine": "Bengali",
+      "spice_level": "Spicy",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "bengali_kosha_mangsho.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Chef's Special"
+      ]
+    },
+    "dish_035": {
+      "id": "dish_035",
+      "name": "Chingri Malai Curry (Bengali Prawns)",
+      "price": 560.0,
+      "description": "Succulent jumbo tiger prawns simmered in velvety coconut milk gravy infused with green cardamom, cinnamon, bay leaf, and Bengali ghee.",
+      "dietary_type": "Non-Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Seafood"
+      ],
+      "cuisine": "Bengali",
+      "spice_level": "Mild",
+      "serving_info": "6 jumbo prawns",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "bengali_chingri_malai.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Best Seller"
+      ]
+    },
+    "dish_036": {
+      "id": "dish_036",
+      "name": "Doi Maach (Bengali Yogurt Fish)",
+      "price": 460.0,
+      "description": "Traditional Bengali river-fish steaks simmered in silky whisked yogurt gravy tempered with bay leaf, cardamom, ginger, and fresh coriander.",
+      "dietary_type": "Non-Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Seafood"
+      ],
+      "cuisine": "Bengali",
+      "spice_level": "Mild",
+      "serving_info": "2 fish steaks",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "bengali_doi_maach.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_037": {
+      "id": "dish_037",
+      "name": "Schezwan Veg Fried Rice",
+      "price": 260.0,
+      "description": "Fluffy wok-tossed rice stir-fried with finely diced carrots, French beans, cabbage, spring onions, and house-made fiery Schezwan pepper sauce.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mixed Veg",
+        "Greens",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Spicy",
+      "serving_info": "Large bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "schezwan_fried_rice.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Must Try"
+      ]
+    },
+    "dish_038": {
+      "id": "dish_038",
+      "name": "Kung Pao Chicken Bowl",
+      "price": 370.0,
+      "description": "Diced chicken stir-fried with roasted peanuts, dried Sichuan red chillies, zucchini, and scallions in glossy sweet-savory glaze.",
+      "dietary_type": "Non-Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Chicken",
+        "Greens"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Spicy",
+      "serving_info": "Regular bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "kung_pao_chicken.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_039": {
+      "id": "dish_039",
+      "name": "Alphonso Mango Lassi",
+      "price": 180.0,
+      "description": "Thick hand-churned probiotic yogurt blended with sweet Ratnagiri Alphonso mango pulp and a pinch of green cardamom.",
+      "dietary_type": "Veg",
+      "category": "Beverages",
+      "ingredients": [
+        "Dairy",
+        "Fruits"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "300 ml",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "mango_lassi.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_040": {
+      "id": "dish_040",
+      "name": "Kulhad Masala Chai",
+      "price": 90.0,
+      "description": "Strong Assam CTC tea brewed slowly with crushed ginger, green cardamom, cloves, and full-cream milk.",
+      "dietary_type": "Veg",
+      "category": "Beverages",
+      "ingredients": [
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "200 ml",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "masala_chai.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Must Try"
+      ]
+    },
+    "dish_041": {
+      "id": "dish_041",
+      "name": "Iced Cold Brew Coffee",
+      "price": 190.0,
+      "description": "18-hour slow-steeped Arabica cold brew poured over crystal ice with a silky cream swirl.",
+      "dietary_type": "Veg",
+      "category": "Beverages",
+      "ingredients": [
+        "Dairy"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "320 ml",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "iced_cold_brew.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_042": {
+      "id": "dish_042",
+      "name": "Royal Rose Falooda",
+      "price": 210.0,
+      "description": "Chilled rose-scented milk layered with basil seeds (sabja), silky vermicelli, jelly, rabri, and vanilla ice cream.",
+      "dietary_type": "Veg",
+      "category": "Beverages",
+      "ingredients": [
+        "Dairy",
+        "Chocolate / Sweet"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "350 ml",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "rose_falooda.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_043": {
+      "id": "dish_043",
+      "name": "Fresh Watermelon Cooler",
+      "price": 150.0,
+      "description": "Cold-pressed sweet summer watermelon juice shaken with fresh lime and crushed ice.",
+      "dietary_type": "Veg",
+      "category": "Beverages",
+      "ingredients": [
+        "Fruits"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "350 ml",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "watermelon_cooler.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_044": {
+      "id": "dish_044",
+      "name": "Roasted Aam Panna",
+      "price": 140.0,
+      "description": "Tangy-sweet North Indian summer cooler made from roasted raw green mango pulp, toasted cumin, black salt, and fresh mint.",
+      "dietary_type": "Veg",
+      "category": "Beverages",
+      "ingredients": [
+        "Fruits",
+        "Greens"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Mild",
+      "serving_info": "320 ml",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "aam_panna.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_045": {
+      "id": "dish_045",
+      "name": "Virgin Strawberry Mint Mojito",
+      "price": 195.0,
+      "description": "Zero-proof sparkling refresher muddled with juicy strawberries, fresh lime wedges, and garden mint over crushed ice.",
+      "dietary_type": "Veg",
+      "category": "Beverages",
+      "ingredients": [
+        "Fruits",
+        "Greens"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "350 ml",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "virgin_strawberry_mojito.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_046": {
+      "id": "dish_046",
+      "name": "Classic Fresh Lime Soda",
+      "price": 120.0,
+      "description": "Zesty freshly squeezed lime juice topped with chilled sparkling soda, served sweet, salted, or mixed.",
+      "dietary_type": "Veg",
+      "category": "Beverages",
+      "ingredients": [
+        "Fruits"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "350 ml",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "fresh_lime_soda.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_047": {
+      "id": "dish_047",
+      "name": "Iced Ceremonial Matcha Latte",
+      "price": 240.0,
+      "description": "Whisked Uji Japanese ceremonial matcha layered over chilled milk and ice with lightly salted cream foam.",
+      "dietary_type": "Veg",
+      "category": "Beverages",
+      "ingredients": [
+        "Dairy",
+        "Greens"
+      ],
+      "cuisine": "Japanese",
+      "spice_level": "None",
+      "serving_info": "300 ml",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "iced_matcha_latte.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_048": {
+      "id": "dish_048",
+      "name": "Greek Feta & Olive Salad",
+      "price": 280.0,
+      "description": "Crisp lettuce, vine tomatoes, Kalamata olives, red onions, and creamy Greek feta tossed in oregano-lemon olive oil dressing.",
+      "dietary_type": "Veg",
+      "category": "Salads",
+      "ingredients": [
+        "Greens",
+        "Cheese",
+        "Mixed Veg"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "Large bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "greek_feta_salad.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_049": {
+      "id": "dish_049",
+      "name": "Classic Veg Caesar Salad",
+      "price": 270.0,
+      "description": "Crunchy romaine hearts tossed in creamy garlic-parmesan dressing, herb-toasted sourdough croutons, and shaved parmesan.",
+      "dietary_type": "Veg",
+      "category": "Salads",
+      "ingredients": [
+        "Greens",
+        "Cheese"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "Regular bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "veg_caesar_salad.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_050": {
+      "id": "dish_050",
+      "name": "Grilled Chicken Caesar Salad",
+      "price": 340.0,
+      "description": "Char-grilled herb chicken breast sliced over crisp romaine lettuce, house Caesar dressing, crunchy croutons, and aged parmesan.",
+      "dietary_type": "Non-Veg",
+      "category": "Salads",
+      "ingredients": [
+        "Chicken",
+        "Greens",
+        "Cheese"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "Large bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "chicken_caesar_salad.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_051": {
+      "id": "dish_051",
+      "name": "Quinoa & Avocado Power Salad",
+      "price": 330.0,
+      "description": "Fluffy tri-color quinoa, diced ripe avocado, pomegranate jewels, roasted seeds, and microgreens in citrus vinaigrette.",
+      "dietary_type": "Veg",
+      "category": "Salads",
+      "ingredients": [
+        "Greens",
+        "Fruits",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "Regular bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "quinoa_avocado_salad.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_052": {
+      "id": "dish_052",
+      "name": "Desi Kachumber Crunch Salad",
+      "price": 160.0,
+      "description": "Finely diced cucumber, juicy tomatoes, red onion, fresh coriander, and green chillies tossed with tangy chaat masala and lime.",
+      "dietary_type": "Veg",
+      "category": "Salads",
+      "ingredients": [
+        "Mixed Veg",
+        "Greens"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Mild",
+      "serving_info": "Regular plate",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "kachumber_salad.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_053": {
+      "id": "dish_053",
+      "name": "Thai Som Tam Papaya Salad",
+      "price": 290.0,
+      "description": "Shredded crunchy green papaya pounded with cherry tomatoes, long beans, roasted peanuts, palm sugar, lime, and bird's eye chilli.",
+      "dietary_type": "Veg",
+      "category": "Salads",
+      "ingredients": [
+        "Greens",
+        "Mixed Veg",
+        "Fruits"
+      ],
+      "cuisine": "Thai",
+      "spice_level": "Spicy",
+      "serving_info": "Regular bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "thai_papaya_salad.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_054": {
+      "id": "dish_054",
+      "name": "Insalata Caprese",
+      "price": 300.0,
+      "description": "Sliced heirloom tomatoes layered with fresh buffalo mozzarella, sweet basil leaves, cracked pepper, and cold-pressed olive oil.",
+      "dietary_type": "Veg",
+      "category": "Salads",
+      "ingredients": [
+        "Cheese",
+        "Greens",
+        "Mixed Veg"
+      ],
+      "cuisine": "Italian",
+      "spice_level": "None",
+      "serving_info": "Regular plate",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "caprese_salad.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_055": {
+      "id": "dish_055",
+      "name": "Smoked Salmon & Citrus Salad",
+      "price": 460.0,
+      "description": "Delicate Norwegian smoked salmon ribbons served over crisp garden greens, citrus segments, capers, and dill-lemon vinaigrette.",
+      "dietary_type": "Non-Veg",
+      "category": "Salads",
+      "ingredients": [
+        "Seafood",
+        "Greens",
+        "Fruits"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "Regular bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "smoked_salmon_salad.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_056": {
+      "id": "dish_056",
+      "name": "Watermelon, Feta & Mint Salad",
+      "price": 270.0,
+      "description": "Chilled sweet watermelon cubes paired with crumbled salty feta, baby arugula, fresh mint, and balsamic glaze.",
+      "dietary_type": "Veg",
+      "category": "Salads",
+      "ingredients": [
+        "Fruits",
+        "Cheese",
+        "Greens"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "Regular bowl",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "watermelon_feta_salad.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_057": {
+      "id": "dish_057",
+      "name": "California Crab & Tobiko Roll",
+      "price": 480.0,
+      "description": "Classic inside-out uramaki sushi filled with sweet crab stick, creamy avocado, and crisp cucumber, finished with orange tobiko.",
+      "dietary_type": "Non-Veg",
+      "category": "Appetisers",
+      "ingredients": [
+        "Seafood",
+        "Greens"
+      ],
+      "cuisine": "Japanese",
+      "spice_level": "None",
+      "serving_info": "8 pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "california_sushi_roll.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_058": {
+      "id": "dish_058",
+      "name": "Spicy Tuna Maki Roll",
+      "price": 510.0,
+      "description": "Sashimi-grade yellowfin tuna tossed in sriracha sesame mayo rolled tight in crisp nori and seasoned sushi rice.",
+      "dietary_type": "Non-Veg",
+      "category": "Appetisers",
+      "ingredients": [
+        "Seafood"
+      ],
+      "cuisine": "Japanese",
+      "spice_level": "Medium",
+      "serving_info": "8 pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "spicy_tuna_sushi.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_059": {
+      "id": "dish_059",
+      "name": "Cucumber & Avocado Kappa Maki",
+      "price": 360.0,
+      "description": "100% vegetarian Japanese hosomaki sushi rolled with crisp cucumber batons, ripe avocado, toasted sesame, and seasoned rice.",
+      "dietary_type": "Veg",
+      "category": "Appetisers",
+      "ingredients": [
+        "Greens",
+        "Mixed Veg"
+      ],
+      "cuisine": "Japanese",
+      "spice_level": "None",
+      "serving_info": "8 pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "avocado_maki_veg.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_060": {
+      "id": "dish_060",
+      "name": "Crispy Prawn Tempura Sushi Roll",
+      "price": 530.0,
+      "description": "Golden tempura-fried tiger prawn rolled in sushi rice and nori, drizzled with sweet unagi glaze and crispy tempura flakes.",
+      "dietary_type": "Non-Veg",
+      "category": "Appetisers",
+      "ingredients": [
+        "Seafood"
+      ],
+      "cuisine": "Japanese",
+      "spice_level": "Mild",
+      "serving_info": "8 pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "tempura_prawn_roll.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Must Try"
+      ]
+    },
+    "dish_061": {
+      "id": "dish_061",
+      "name": "Steamed Veg Dim Sum Basket",
+      "price": 240.0,
+      "description": "Delicate hand-pleated steamed dumplings stuffed with ginger-scented mixed vegetables and mushrooms, served with spicy red chilli dip.",
+      "dietary_type": "Veg",
+      "category": "Appetisers",
+      "ingredients": [
+        "Mixed Veg",
+        "Mushroom",
+        "Greens"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Medium",
+      "serving_info": "6 pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "veg_dim_sum.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_062": {
+      "id": "dish_062",
+      "name": "Crispy Honey Chilli Lotus Stem",
+      "price": 290.0,
+      "description": "Wafer-crisp fried lotus root medallions wok-tossed in tangy chilli-garlic honey glaze and toasted white sesame.",
+      "dietary_type": "Veg",
+      "category": "Appetisers",
+      "ingredients": [
+        "Mixed Veg"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Medium",
+      "serving_info": "Regular plate",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "crispy_lotus_stem.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_063": {
+      "id": "dish_063",
+      "name": "Kolkata Rasgulla with Rabri",
+      "price": 180.0,
+      "description": "West Bengal specialty — cloud-soft cottage cheese dumplings simmered in light sugar syrup and served with saffron-rose rabri.",
+      "dietary_type": "Veg",
+      "category": "Desserts",
+      "ingredients": [
+        "Dairy",
+        "Chocolate / Sweet"
+      ],
+      "cuisine": "Bengali",
+      "spice_level": "None",
+      "serving_info": "2 pieces (West Bengal)",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "kolkata_rasgulla.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_064": {
+      "id": "dish_064",
+      "name": "Bengali Mishti Doi",
+      "price": 150.0,
+      "description": "West Bengal classic — velvety caramelized sweet curd fermented overnight in traditional earthen matka pots.",
+      "dietary_type": "Veg",
+      "category": "Desserts",
+      "ingredients": [
+        "Dairy",
+        "Chocolate / Sweet"
+      ],
+      "cuisine": "Bengali",
+      "spice_level": "None",
+      "serving_info": "1 matka (West Bengal)",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "bengali_mishti_doi.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_065": {
+      "id": "dish_065",
+      "name": "Rajasthani Malai Ghewar",
+      "price": 260.0,
+      "description": "Rajasthan royal festive sweet — crisp honeycomb flour disc soaked in saffron syrup and crowned with thick malai rabri and pistachios.",
+      "dietary_type": "Veg",
+      "category": "Desserts",
+      "ingredients": [
+        "Dairy",
+        "Chocolate / Sweet"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "1 piece (Rajasthan)",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "rajasthani_ghewar.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_066": {
+      "id": "dish_066",
+      "name": "Maharashtrian Ukadiche Modak",
+      "price": 210.0,
+      "description": "Maharashtra signature — soft steamed rice-flour dumplings filled with freshly grated coconut, organic jaggery, nutmeg, and cardamom.",
+      "dietary_type": "Veg",
+      "category": "Desserts",
+      "ingredients": [
+        "Chocolate / Sweet",
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "3 pieces (Maharashtra)",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "maharashtrian_modak.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_067": {
+      "id": "dish_067",
+      "name": "Warm Gulab Jamun",
+      "price": 160.0,
+      "description": "North Indian / Uttar Pradesh favorite — golden khoya dumplings steeped in warm cardamom-and-rose scented sugar syrup.",
+      "dietary_type": "Veg",
+      "category": "Desserts",
+      "ingredients": [
+        "Dairy",
+        "Chocolate / Sweet"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "2 pieces (Uttar Pradesh)",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "gulab_jamun_rabri.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_068": {
+      "id": "dish_068",
+      "name": "Punjabi Kesar Pista Jalebi",
+      "price": 170.0,
+      "description": "Punjab & Delhi classic — piping-hot spiral fermented batters fried crisp in desi ghee and dipped in Kashmiri saffron syrup.",
+      "dietary_type": "Veg",
+      "category": "Desserts",
+      "ingredients": [
+        "Dairy",
+        "Chocolate / Sweet"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "4 spirals (Punjab)",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "kesar_jalebi.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_069": {
+      "id": "dish_069",
+      "name": "Karnataka Ghee Mysore Pak",
+      "price": 200.0,
+      "description": "Karnataka royal heirloom sweet from Mysore — melt-in-the-mouth roasted besan fudge generously crafted with pure clarified butter.",
+      "dietary_type": "Veg",
+      "category": "Desserts",
+      "ingredients": [
+        "Dairy",
+        "Chocolate / Sweet"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "3 pieces (Karnataka)",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "mysore_pak.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Chef's Special"
+      ]
+    },
+    "dish_070": {
+      "id": "dish_070",
+      "name": "Hyderabadi Double Ka Meetha",
+      "price": 230.0,
+      "description": "Telangana Nizami royal bread pudding fried in ghee, soaked in saffron milk rabri, and garnished with silver leaf, almonds, and pistachios.",
+      "dietary_type": "Veg",
+      "category": "Desserts",
+      "ingredients": [
+        "Dairy",
+        "Chocolate / Sweet"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "1 bowl (Telangana)",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "double_ka_meetha.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_071": {
+      "id": "dish_071",
+      "name": "Kerala Palada Payasam",
+      "price": 190.0,
+      "description": "Kerala Sadhya festive delicacy — silky slow-simmered milk pudding with delicate rice vermicelli, roasted cashews, and golden raisins.",
+      "dietary_type": "Veg",
+      "category": "Desserts",
+      "ingredients": [
+        "Dairy",
+        "Chocolate / Sweet"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "1 bowl (Kerala)",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "kerala_palada_payasam.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_072": {
+      "id": "dish_072",
+      "name": "Indo-Chinese Veg Wok Combo",
+      "price": 380.0,
+      "description": "Generous vegetarian wok platter pairing smoky Chilli Garlic Hakka Noodles with crispy Chilli Momos and Manchurian gravy.",
+      "dietary_type": "Veg",
+      "category": "Combos",
+      "ingredients": [
+        "Mixed Veg",
+        "Greens",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Medium",
+      "serving_info": "Serves 1-2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "indo_chinese_veg_combo.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_073": {
+      "id": "dish_073",
+      "name": "Schezwan Rice & Chilli Chicken Combo",
+      "price": 430.0,
+      "description": "Aromatic burnt-garlic fried rice served alongside spicy wok-tossed Chilli Chicken and crisp kimchi slaw.",
+      "dietary_type": "Non-Veg",
+      "category": "Combos",
+      "ingredients": [
+        "Chicken",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Spicy",
+      "serving_info": "Serves 1-2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "schezwan_chicken_combo.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_074": {
+      "id": "dish_074",
+      "name": "Bengali Bhuri Bhoj Fish Thali",
+      "price": 620.0,
+      "description": "Grand Bengali feast featuring steamed Gobindobhog rice, Shorshe fish curry, dal, begun bhaja, chutney, papad, and Rasgulla.",
+      "dietary_type": "Non-Veg",
+      "category": "Combos",
+      "ingredients": [
+        "Seafood",
+        "Mixed Veg"
+      ],
+      "cuisine": "Bengali",
+      "spice_level": "Medium",
+      "serving_info": "Complete Thali",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "bengali_nonveg_thali.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Chef's Special"
+      ]
+    },
+    "dish_075": {
+      "id": "dish_075",
+      "name": "Bihari Traditional Veg Thali",
+      "price": 420.0,
+      "description": "Wholesome Bihari meal platter featuring sattu paratha, jeera rice, spiced potato-cauliflower bhujia, dal, salad, and sweet curd.",
+      "dietary_type": "Veg",
+      "category": "Combos",
+      "ingredients": [
+        "Mixed Veg",
+        "Dairy",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Bihari",
+      "spice_level": "Medium",
+      "serving_info": "Complete Thali",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "bihari_feast_combo.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_076": {
+      "id": "dish_076",
+      "name": "Hyderabadi Biryani & Kebab Feast",
+      "price": 590.0,
+      "description": "Royal meal box pairing aromatic Chicken Dum Biryani with spiced seekh kebab, masala chana, salan, and chilled raita.",
+      "dietary_type": "Non-Veg",
+      "category": "Combos",
+      "ingredients": [
+        "Chicken",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "biryani_kebab_combo.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": [
+        "Chef's Special"
+      ]
+    },
+    "dish_077": {
+      "id": "dish_077",
+      "name": "Italian Baked Pasta & Beverage Combo",
+      "price": 450.0,
+      "description": "Cheesy oven-baked tomato basil pasta gratin served with garlic herb breadsticks and a chilled soft beverage.",
+      "dietary_type": "Veg",
+      "category": "Combos",
+      "ingredients": [
+        "Cheese",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Italian",
+      "spice_level": "Mild",
+      "serving_info": "Serves 1",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "italian_pasta_pizza_combo.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_078": {
+      "id": "dish_078",
+      "name": "Japanese Bara Sushi Bento Combo",
+      "price": 680.0,
+      "description": "Chef's curated Japanese bento box featuring assorted chirashi seafood sushi over seasoned rice, ikura roe, tamago, and miso soup.",
+      "dietary_type": "Non-Veg",
+      "category": "Combos",
+      "ingredients": [
+        "Seafood",
+        "Egg"
+      ],
+      "cuisine": "Japanese",
+      "spice_level": "None",
+      "serving_info": "1 Bento Box",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "japanese_bento_combo.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_079": {
+      "id": "dish_079",
+      "name": "Mexican Veg Fiesta Platter",
+      "price": 460.0,
+      "description": "Colorful vegetarian Mexican combo with cilantro-lime rice, spiced black beans, crispy veg rolls, fresh salsa, and cooler.",
+      "dietary_type": "Veg",
+      "category": "Combos",
+      "ingredients": [
+        "Mixed Veg",
+        "Greens",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Mexican",
+      "spice_level": "Medium",
+      "serving_info": "Serves 1-2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "mexican_fiesta_combo.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_080": {
+      "id": "dish_080",
+      "name": "South Indian Masala Dosa Combo",
+      "price": 290.0,
+      "description": "Golden crispy ghee masala dosa stuffed with spiced potato bhaji, served with steaming lentil sambar and coconut chutney.",
+      "dietary_type": "Veg",
+      "category": "Combos",
+      "ingredients": [
+        "Mixed Veg"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Mild",
+      "serving_info": "Complete Platter",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "south_indian_tiffin_combo.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_081": {
+      "id": "dish_081",
+      "name": "Classic Havana Mojito",
+      "price": 440.0,
+      "description": "White Caribbean rum muddled with fresh spearmint leaves, cane sugar, freshly pressed lime juice, and chilled club soda.",
+      "dietary_type": "Veg",
+      "category": "Liquors",
+      "ingredients": [
+        "Spirits",
+        "Greens",
+        "Fruits"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "60 ml pour",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "classic_mojito.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_082": {
+      "id": "dish_082",
+      "name": "Velvet Espresso Martini",
+      "price": 520.0,
+      "description": "Premium vodka hard-shaken with coffee liqueur and freshly pulled Arabica espresso, crowned with silky crema and three roasted beans.",
+      "dietary_type": "Veg",
+      "category": "Liquors",
+      "ingredients": [
+        "Spirits"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "60 ml pour",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "espresso_martini.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_083": {
+      "id": "dish_083",
+      "name": "Classic Whiskey Sour",
+      "price": 480.0,
+      "description": "Smooth Kentucky bourbon shaken over ice with freshly squeezed lemon juice, simple syrup, and a dash of aromatic bitters.",
+      "dietary_type": "Veg",
+      "category": "Liquors",
+      "ingredients": [
+        "Spirits",
+        "Fruits"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "60 ml pour",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "whiskey_sour.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_084": {
+      "id": "dish_084",
+      "name": "Florentine Negroni",
+      "price": 510.0,
+      "description": "Timeless Italian aperitivo stirring equal parts London dry gin, sweet vermouth, and bitter herbal liqueur over crystal ice with orange zest.",
+      "dietary_type": "Veg",
+      "category": "Liquors",
+      "ingredients": [
+        "Spirits",
+        "Fruits"
+      ],
+      "cuisine": "Italian",
+      "spice_level": "None",
+      "serving_info": "60 ml pour",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "classic_negroni.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_085": {
+      "id": "dish_085",
+      "name": "Ruby Cosmopolitan",
+      "price": 470.0,
+      "description": "Citrus vodka shaken crisp with triple sec, tart cranberry juice, and fresh lime, served chilled in a stemmed coupe glass.",
+      "dietary_type": "Veg",
+      "category": "Liquors",
+      "ingredients": [
+        "Spirits",
+        "Fruits"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "60 ml pour",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "cosmopolitan_cocktail.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_086": {
+      "id": "dish_086",
+      "name": "Copper Mug Moscow Mule",
+      "price": 460.0,
+      "description": "Crisp vodka poured over crushed ice with zesty lime juice and spicy craft ginger beer in a chilled copper mug.",
+      "dietary_type": "Veg",
+      "category": "Liquors",
+      "ingredients": [
+        "Spirits",
+        "Fruits"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "Mild",
+      "serving_info": "60 ml pour",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "moscow_mule.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_087": {
+      "id": "dish_087",
+      "name": "Venetian Aperol Spritz",
+      "price": 490.0,
+      "description": "Sparkling Italian prosecco layered over vibrant bittersweet citrus aperitivo and a splash of soda with a fresh orange slice.",
+      "dietary_type": "Veg",
+      "category": "Liquors",
+      "ingredients": [
+        "Spirits",
+        "Fruits"
+      ],
+      "cuisine": "Italian",
+      "spice_level": "None",
+      "serving_info": "180 ml glass",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "aperol_spritz.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_088": {
+      "id": "dish_088",
+      "name": "Classic Lime Margarita",
+      "price": 480.0,
+      "description": "100% blue agave silver tequila shaken with orange liqueur and freshly squeezed lime juice in a sea-salt rimmed glass.",
+      "dietary_type": "Veg",
+      "category": "Liquors",
+      "ingredients": [
+        "Spirits",
+        "Fruits"
+      ],
+      "cuisine": "Mexican",
+      "spice_level": "None",
+      "serving_info": "60 ml pour",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "classic_margarita.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_089": {
+      "id": "dish_089",
+      "name": "Kentucky Mint Julep",
+      "price": 500.0,
+      "description": "Rich bourbon poured over finely crushed ice with lightly muddled garden mint and raw sugar syrup in a frosted silver cup.",
+      "dietary_type": "Veg",
+      "category": "Liquors",
+      "ingredients": [
+        "Spirits",
+        "Greens"
+      ],
+      "cuisine": "Continental",
+      "spice_level": "None",
+      "serving_info": "60 ml pour",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "mint_julep.jpg",
+      "created_at": "2026-12-04T12:14:53+00:00",
+      "updated_at": "2026-12-04T12:14:53+00:00",
+      "highlights": []
+    },
+    "dish_090": {
+      "id": "dish_090",
+      "name": "Chicken Butter Masala",
+      "price": 380.0,
+      "description": "Tandoor-charred boneless chicken tikka simmered in velvety tomato-cashew makhani gravy finished with white butter, cream, and roasted kasuri methi.",
+      "dietary_type": "Non-Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Chicken",
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "chicken_butter_masala.jpg",
+      "created_at": "2026-12-04T16:18:36+00:00",
+      "updated_at": "2026-12-04T16:18:36+00:00",
+      "highlights": []
+    },
+    "dish_091": {
+      "id": "dish_091",
+      "name": "Butter Garlic Naan",
+      "price": 85.0,
+      "description": "Soft, blistered clay-oven tandoori leavened flatbread brushed generously with melted butter, roasted minced garlic, and fresh coriander.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Pasta / Grain",
+        "Dairy",
+        "Greens"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "1 piece (sliced)",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "butter_garlic_naan.jpg",
+      "created_at": "2026-12-04T16:18:36+00:00",
+      "updated_at": "2026-12-04T16:18:36+00:00",
+      "highlights": []
+    },
+    "dish_092": {
+      "id": "dish_092",
+      "name": "Rumali Roti",
+      "price": 65.0,
+      "description": "Hand-stretched, paper-thin handkerchief flatbread roasted swiftly over an inverted tawa and served warm, soft, and neatly folded.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Pasta / Grain"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "1 folded roti",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "rumali_roti.jpg",
+      "created_at": "2026-12-04T16:18:36+00:00",
+      "updated_at": "2026-12-04T16:18:36+00:00",
+      "highlights": []
+    },
+    "dish_093": {
+      "id": "dish_093",
+      "name": "Paneer Butter Masala",
+      "price": 330.0,
+      "description": "Soft malai cottage cheese cubes simmered in rich, creamy tomato-butter gravy delicately spiced with cardamom, Kashmiri chilli, and fenugreek.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Paneer",
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Mild",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "paneer_butter_masala.jpg",
+      "created_at": "2026-12-04T16:18:36+00:00",
+      "updated_at": "2026-12-04T16:18:36+00:00",
+      "highlights": [
+        "Chef's Special"
+      ]
+    },
+    "dish_094": {
+      "id": "dish_094",
+      "name": "Butter Tandoori Roti",
+      "price": 55.0,
+      "description": "Crisp, smoky whole-wheat flatbread baked against blazing clay tandoor walls and finished with a rich glaze of salted desi butter.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Pasta / Grain",
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "1 piece",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "butter_tandoori_roti.jpg",
+      "created_at": "2026-12-04T16:18:36+00:00",
+      "updated_at": "2026-12-04T16:18:36+00:00",
+      "highlights": []
+    },
+    "dish_095": {
+      "id": "dish_095",
+      "name": "Mushroom Butter Masala",
+      "price": 320.0,
+      "description": "Juicy button mushrooms and bell peppers tossed in aromatic onion-tomato butter masala finished with cream and freshly chopped cilantro.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mushroom",
+        "Dairy",
+        "Greens"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "mushroom_butter_masala.jpg",
+      "created_at": "2026-12-04T16:18:36+00:00",
+      "updated_at": "2026-12-04T16:18:36+00:00",
+      "highlights": [
+        "Chef's Special"
+      ]
+    },
+    "dish_096": {
+      "id": "dish_096",
+      "name": "Dal Makhni",
+      "price": 280.0,
+      "description": "Whole black urad lentils and rajma slow-simmered overnight over charcoal with vine tomatoes, ginger, white butter, and fresh cream.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mixed Veg",
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Mild",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "dal_makhni.jpg",
+      "created_at": "2026-12-04T16:18:36+00:00",
+      "updated_at": "2026-12-04T16:18:36+00:00",
+      "highlights": [
+        "Must Try"
+      ]
+    },
+    "dish_097": {
+      "id": "dish_097",
+      "name": "Chole Masale",
+      "price": 250.0,
+      "description": "Hearty Amritsari-style Kabuli chickpeas simmered in tangy roasted cumin, dried pomegranate, ginger juliennes, and fragrant garam masala.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mixed Veg",
+        "Greens"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "Serves 2",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "chole_masale.jpg",
+      "created_at": "2026-12-04T16:18:36+00:00",
+      "updated_at": "2026-12-04T16:18:36+00:00",
+      "highlights": []
+    },
+    "dish_098": {
+      "id": "dish_098",
+      "name": "Chole Bhature",
+      "price": 260.0,
+      "description": "Two pillowy, golden-puffed fried bhaturas served piping hot alongside spicy Punjabi chole, pickled onions, green chilli, and tangy achar.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mixed Veg",
+        "Pasta / Grain"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "2 bhature + chole",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "chole_bhature.jpg",
+      "created_at": "2026-12-04T16:18:36+00:00",
+      "updated_at": "2026-12-04T16:18:36+00:00",
+      "highlights": [
+        "Best Seller"
+      ]
+    },
+    "dish_099": {
+      "id": "dish_099",
+      "name": "Chole Kulche",
+      "price": 240.0,
+      "description": "Soft butter-toasted leavened kulchas garnished with coriander and chilli flakes, paired with spiced tangy chole, red onions, and tamarind chutney.",
+      "dietary_type": "Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Mixed Veg",
+        "Pasta / Grain",
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "2 kulche + chole",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "chole_kulche.jpg",
+      "created_at": "2026-12-04T16:18:36+00:00",
+      "updated_at": "2026-12-04T17:17:36+00:00",
+      "highlights": []
+    },
+    "dish_100": {
+      "id": "dish_100",
+      "name": "Mughlai Paratha",
+      "price": 270.0,
+      "description": "Iconic Kolkata cabin-style crisp golden layered paratha generously stuffed with spiced beaten egg, finely chopped onions, green chilli, and herbs, served with aloo dum.",
+      "dietary_type": "Non-Veg",
+      "category": "Main Course",
+      "ingredients": [
+        "Egg",
+        "Pasta / Grain",
+        "Greens"
+      ],
+      "cuisine": "Bengali",
+      "spice_level": "Medium",
+      "serving_info": "1 large stuffed paratha",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "mughlai_paratha.jpg",
+      "created_at": "2026-12-04T16:18:36+00:00",
+      "updated_at": "2026-12-04T16:18:36+00:00",
+      "highlights": [
+        "Best Seller"
+      ]
+    },
+    "dish_101": {
+      "id": "dish_101",
+      "name": "Classic Bengali Rosogolla",
+      "price": 140.0,
+      "description": "Authentic Kolkata chhena cottage-cheese dumplings gently boiled to cloud-soft perfection in light, fragrant cardamom sugar syrup.",
+      "dietary_type": "Veg",
+      "category": "Desserts",
+      "ingredients": [
+        "Dairy",
+        "Chocolate / Sweet"
+      ],
+      "cuisine": "Bengali",
+      "spice_level": "None",
+      "serving_info": "2 warm pieces",
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "bengali_rosogolla.jpg",
+      "created_at": "2026-12-04T16:18:36+00:00",
+      "updated_at": "2026-12-04T16:18:36+00:00",
+      "highlights": [
+        "Chef's Special"
+      ]
+    }
+  }
+}

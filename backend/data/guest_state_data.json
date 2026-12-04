@@ -1,0 +1,14 @@
+{
+  "states": {
+    "default": {
+      "session_id": "default",
+      "cart": {},
+      "guest_name": "",
+      "table_number": "",
+      "notes": "",
+      "order_ids": [],
+      "append_order_id": null,
+      "updated_at": "2026-12-04T17:32:50+00:00"
+    }
+  }
+}

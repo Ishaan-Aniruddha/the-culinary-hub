@@ -1,0 +1,15 @@
+[theme]
+primaryColor = "#c2410c"
+backgroundColor = "#faf8f5"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1f2937"
+font = "sans serif"
+
+[server]
+address = "0.0.0.0"
+port = 8501
+headless = true
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"

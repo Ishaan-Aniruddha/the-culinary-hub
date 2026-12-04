@@ -1,0 +1,32 @@
+{
+  "counter": 1,
+  "item_counter": 2,
+  "orders": {
+    "ORD-001": {
+      "id": "ORD-001",
+      "guest_name": "Aniruddha",
+      "table_number": "Table 1",
+      "notes": "Less Spicy",
+      "items": [
+        {
+          "item_id": "itm_0001",
+          "dish_id": "dish_027",
+          "name": "Crispy Baby Corn Salt & Pepper",
+          "dietary_type": "Veg",
+          "category": "Starters",
+          "cuisine": "Indo-Chinese",
+          "unit_price": 250.0,
+          "quantity": 1,
+          "line_total": 250.0,
+          "status": "Completed",
+          "added_at": "2026-12-04T17:19:03+00:00"
+        }
+      ],
+      "total_items": 1,
+      "total_amount": 250.0,
+      "status": "Completed",
+      "created_at": "2026-12-04T17:19:03+00:00",
+      "updated_at": "2026-12-04T17:20:07+00:00"
+    }
+  }
+}
