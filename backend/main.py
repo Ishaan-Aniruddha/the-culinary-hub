@@ -320,6 +320,36 @@ def update_order_item_status(
     return OrderResponse(**updated)
 
 
+@app.post("/orders/{order_id}/generate-bill", response_model=OrderResponse, tags=["Orders"])
+def generate_order_bill(order_id: str) -> OrderResponse:
+    """Guest self-service bill generation: marks order Completed, frees table, and computes GST only."""
+    try:
+        updated = order_store.generate_bill(order_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    if updated is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Order '{order_id}' not found.",
+        )
+    return OrderResponse(**updated)
+
+
+@app.post("/orders/{order_id}/pay", response_model=OrderResponse, tags=["Orders"])
+def initiate_order_payment(order_id: str) -> OrderResponse:
+    """Generate payment QR session for a billed order (auto-settles to Paid after 30 seconds)."""
+    try:
+        updated = order_store.initiate_payment(order_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    if updated is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Order '{order_id}' not found.",
+        )
+    return OrderResponse(**updated)
+
+
 @app.delete("/orders/{order_id}", tags=["Orders"])
 def delete_order(order_id: str) -> dict[str, str]:
     """Remove an order from the in-memory order dictionary."""

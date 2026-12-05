@@ -196,6 +196,14 @@ def update_order_status(order_id: str, new_status: str) -> dict[str, Any]:
     return _request("PATCH", f"/orders/{order_id}/status", json={"status": new_status})
 
 
+def generate_order_bill(order_id: str) -> dict[str, Any]:
+    return _request("POST", f"/orders/{order_id}/generate-bill")
+
+
+def initiate_order_payment(order_id: str) -> dict[str, Any]:
+    return _request("POST", f"/orders/{order_id}/pay")
+
+
 def add_items_to_order(order_id: str, items: list[dict[str, Any]]) -> dict[str, Any]:
     return _request("POST", f"/orders/{order_id}/items", json={"items": items})
 

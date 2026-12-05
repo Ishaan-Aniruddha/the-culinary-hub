@@ -891,3 +891,71 @@ def test_outlet_pinpoint_location_api_lock_and_persistence(tmp_path):
     assert reloaded["display_label"] == "New Town Flagship, Action Area I, Kolkata — 700156"
     assert reloaded["maps_url"] == "https://www.google.com/maps/search/?api=1&query=22.580400,88.459600"
     assert reloaded["is_custom_pinned"] is True
+
+
+def test_guest_generate_bill_gst_qr_payment_and_30s_auto_paid_receipt():
+    dishes = client.get("/dishes", params={"include_photos": "false"}).json()
+    d1, d2 = dishes[0], dishes[1]
+
+    created = client.post(
+        "/orders",
+        json={
+            "guest_name": "Siddharth Roy",
+            "table_number": "Table 5",
+            "items": [
+                {"dish_id": d1["id"], "quantity": 2},
+                {"dish_id": d2["id"], "quantity": 1},
+            ],
+        },
+    ).json()
+    oid = created["id"]
+    assert created["status"] == "Pending"
+    assert any(b["order_id"] == oid for b in client.get("/tables/booked").json())
+
+    # 1. Guest clicks Generate Bill -> marks order Completed automatically, frees table, adds GST only (5%)
+    bill_res = client.post(f"/orders/{oid}/generate-bill")
+    assert bill_res.status_code == 200
+    bill = bill_res.json()
+    assert bill["status"] == "Completed"
+    assert all(it["status"] == "Completed" for it in bill["items"])
+    assert bill["bill_generated"] is True
+    assert bill["bill_number"].startswith("TCH-BILL-")
+    assert bill["payment_status"] == "Unpaid"
+    expected_sub = round(d1["price"] * 2 + d2["price"], 2)
+    expected_gst = round(expected_sub * 0.05, 2)
+    expected_grand = round(expected_sub + expected_gst, 2)
+    assert bill["subtotal"] == expected_sub
+    assert bill["gst_rate"] == 5.0
+    assert bill["gst_amount"] == expected_gst
+    assert bill["grand_total"] == expected_grand
+
+    # Table is immediately free & no more items or cancel allowed
+    assert all(b["order_id"] != oid for b in client.get("/tables/booked").json())
+    assert client.post(f"/orders/{oid}/items", json={"items": [{"dish_id": d1["id"], "quantity": 1}]}).status_code == 400
+    assert client.patch(f"/orders/{oid}/status", json={"status": "Cancelled"}).status_code == 400
+
+    # 2. Guest clicks Pay -> enters Pending QR with scannable UPI payload & 30s countdown
+    pay_res = client.post(f"/orders/{oid}/pay")
+    assert pay_res.status_code == 200
+    paying = pay_res.json()
+    assert paying["payment_status"] == "Pending QR"
+    assert paying["upi_payload"].startswith("upi://pay?")
+    assert f"am={expected_grand:.2f}" in paying["upi_payload"]
+    assert 1 <= paying["payment_remaining_seconds"] <= 30
+    assert paying["receipt_number"] == ""
+
+    # 3. After 30 seconds elapse -> GET /orders/{oid} automatically marks PAID and issues receipt
+    ORDER_STORE[oid]["payment_confirm_at"] = time.time() - 1.0
+    settled = client.get(f"/orders/{oid}").json()
+    assert settled["payment_status"] == "Paid"
+    assert settled["payment_remaining_seconds"] == 0
+    assert settled["receipt_number"].startswith("TCH-RCPT-")
+    assert settled["paid_at"] != ""
+
+    # 4. Cancelled orders cannot generate a bill
+    c_ord = client.post(
+        "/orders",
+        json={"guest_name": "Cancel Test", "table_number": "Table 5", "items": [{"dish_id": d1["id"], "quantity": 1}]},
+    ).json()
+    assert client.patch(f"/orders/{c_ord['id']}/status", json={"status": "Cancelled"}).status_code == 200
+    assert client.post(f"/orders/{c_ord['id']}/generate-bill").status_code == 400

@@ -50,6 +50,7 @@ from frontend.location_widget import (
     sync_and_resolve_outlet_location,
     trigger_live_pinpoint_refresh,
 )
+from frontend.billing_components import build_payment_badge_html
 from frontend.menu_components import (
     CURRENCY,
     build_order_card_html,
@@ -57,6 +58,7 @@ from frontend.menu_components import (
     build_order_item_row_html,
     build_order_total_html,
     build_thumbnail_html,
+    format_price,
     render_filter_bar_and_fetch,
     render_menu_card,
 )
@@ -769,10 +771,27 @@ def _render_orders_live_section() -> None:
 
                     st.markdown(build_order_total_html(order), unsafe_allow_html=True)
                     table_esc = html.escape(str(order.get("table_number", "")))
+                    pay_badge = build_payment_badge_html(str(order.get("payment_status") or "Unpaid"))
+                    bill_info = ""
+                    if order.get("bill_generated"):
+                        grand_esc = html.escape(format_price(float(order.get("grand_total", order.get("total_amount", 0.0)))))
+                        gst_esc = html.escape(format_price(float(order.get("gst_amount", 0.0))))
+                        bill_no_esc = html.escape(str(order.get("bill_number") or ""))
+                        rcpt_part = (
+                            f" &bull; Receipt: <strong>{html.escape(str(order['receipt_number']))}</strong>"
+                            if order.get("receipt_number")
+                            else ""
+                        )
+                        bill_info = (
+                            f"<div style='margin-top:0.35rem;'>"
+                            f"Bill <strong>{bill_no_esc}</strong>{rcpt_part} &bull; "
+                            f"GST: {gst_esc} &bull; Grand Total: <strong>{grand_esc}</strong> &nbsp;{pay_badge}"
+                            f"</div>"
+                        )
                     st.markdown(
                         f'<div class="order-closed-note">'
                         f"Order Completed &mdash; Guests have left &amp; Table {table_esc} is now free. "
-                        f"Cancel is disabled; only Delete is available."
+                        f"Cancel is disabled; only Delete is available.{bill_info}"
                         f"</div>",
                         unsafe_allow_html=True,
                     )

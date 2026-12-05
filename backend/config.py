@@ -59,6 +59,9 @@ MENU_API_URL: str = (
 )
 CORS_ALLOW_ORIGINS: list[str] = _get_list("CORS_ALLOW_ORIGINS", ["*"])
 ADMIN_TOKEN_TTL_SECONDS: int = max(300, _get_int("ADMIN_TOKEN_TTL_HOURS", 12) * 3600)
+GST_RATE_PERCENT: float = float(_get_float("GST_RATE_PERCENT") if _get_float("GST_RATE_PERCENT") is not None else 5.0)
+PAYMENT_QR_WAIT_SECONDS: int = max(1, _get_int("PAYMENT_QR_WAIT_SECONDS", 30))
+UPI_MERCHANT_ID: str = os.getenv("UPI_MERCHANT_ID", "theculinaryhub@upi").strip() or "theculinaryhub@upi"
 
 # Optional static outlet location override (leave blank for automatic live pinpoint detection)
 OUTLET_LABEL: str = os.getenv("OUTLET_LABEL", "").strip()

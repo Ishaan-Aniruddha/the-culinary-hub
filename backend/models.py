@@ -74,6 +74,12 @@ ORDER_STATUSES: list[str] = [
     "Cancelled",
 ]
 
+PAYMENT_STATUSES: list[str] = [
+    "Unpaid",
+    "Pending QR",
+    "Paid",
+]
+
 ALLOWED_PHOTO_MIMES: set[str] = {
     "image/jpeg",
     "image/jpg",
@@ -297,7 +303,7 @@ class OrderStatusUpdate(BaseModel):
 
 
 class OrderResponse(BaseModel):
-    """Complete order representation returned by the API."""
+    """Complete order representation returned by the API (including GST bill & QR payment state)."""
 
     id: str
     guest_name: str
@@ -309,6 +315,20 @@ class OrderResponse(BaseModel):
     status: str
     created_at: str
     updated_at: str
+    bill_generated: bool = False
+    bill_number: str = ""
+    bill_generated_at: str = ""
+    subtotal: float = 0.0
+    gst_rate: float = 5.0
+    gst_amount: float = 0.0
+    grand_total: float = 0.0
+    payment_status: str = "Unpaid"
+    payment_initiated_at: str = ""
+    payment_confirm_at: Optional[float] = None
+    payment_remaining_seconds: int = 0
+    paid_at: str = ""
+    receipt_number: str = ""
+    upi_payload: str = ""
 
 
 class AdminLoginRequest(BaseModel):

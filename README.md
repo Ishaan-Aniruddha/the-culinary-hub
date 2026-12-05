@@ -11,7 +11,7 @@ An enterprise-structured, responsive Python restaurant web application for **The
    - **Multi-Criteria Filtering & Curated Highlight Badges**: Search, Veg/Non-Veg toggle, 1-click multi-select **`Best Seller`** (10 dishes) / **`Must Try`** (10 dishes) / **`Chef's Special`** (10 dishes) filter pills with pure SVG badges on the Menu Card, Category, Main Ingredients, Cuisine (`Indian`, `Indo-Chinese`, `Italian`, `Thai`, `Chinese`, `Japanese`, `Bengali`, `Bihari`, `Mexican`, `Continental`), Price Range, Available Only, and Sorting.
    - **Orders Divided into `Cart`, `Ordered`, and `Cancelled`**:
      - **Cart (Auto-Saved, Persistent & With Item Photos)**: Add items with `- / qty / +` steppers, view each item's fetched dish photo thumbnail right inside the Cart, enter required **Table No** and **Guest Name** (with active table-booking conflict prevention), and place orders—or append Cart items directly to an existing order. Every cart change, table draft, and placed order ID persists atomically to `backend/data/guest_state_data.json` (`/guest-state/{session_id}`) across browser closes and server restarts *(supports optional `?guest=<name>` for separate per-device carts)*.
-     - **Ordered**: Live view of placed orders where **each item has its own independent status** (`Pending` → `Preparing` → `Ready` → `Served` → `Completed`, or `Cancelled`), **separate per-item Delete** while an item is `Pending`, and **Add More Items while dining** (`Pending`, `Preparing`, `Ready`, or `Served`) inline or from the Menu Card. Once marked **`Completed`** (guests paid & left), the table is freed and no further items can be added.
+     - **Ordered + Self-Service Bill, GST, QR Payment & Printable PAID Receipt**: Live view of placed orders where **each item has its own independent status** (`Pending` → `Preparing` → `Ready` → `Served` → `Completed`, or `Cancelled`), **separate per-item Delete** while an item is `Pending`, and **Add More Items while dining** (`Pending`, `Preparing`, `Ready`, or `Served`). Guests can click **`Generate Bill`** directly to mark the order **`Completed`** without Admin intervention (immediately freeing the table and showing the Tax Bill with **added GST only** — 5% CGST+SGST), then click **`Pay`** to generate a scannable **UPI Payment QR Code** that auto-confirms after **30 seconds** into *"Thanks for coming! Please print your receipt."* with an official **`PAID`** receipt + **Print Receipt** & **Download Receipt** buttons. Once **`PAID`**, the order automatically clears from Guest View for any new browser window (or upon clicking **Done**) so walk-in guests always start fresh, while permanent records remain safely stored in the Admin Portal.
      - **Cancelled**: Cancelled order history with automatically released tables.
    - **Real-Time Availability Sync & Zero-Lag Change Detection**: A lightweight metadata watcher (`@st.fragment(run_every="4s")`) polls `GET /dishes?include_photos=false` with **zero UI redraws while idle**, triggering `st.rerun(scope="app")` only when Admin modifies availability or dishes. Items marked Unavailable turn **100% grayscale & unclickable**, auto-remove from active carts, and are rejected by FastAPI (`400 Bad Request`).
    - **Persistent Storage & 114 Visually Audited Food Photos**: All 114 starter dishes ship with visually verified photos in `backend/photos/` (strictly vegetarian imagery on every Veg dish). All UI edits, uploaded photos, orders, and Cart drafts save atomically to `backend/data/` and `backend/photos/`.
@@ -51,6 +51,7 @@ Team_Project/
 ├── frontend/
 │   ├── api_client.py                        # .env-aware HTTP client talking to FastAPI + smart _PHOTO_CACHE
 │   ├── icons.py                             # Pure inline SVG icon library (Veg/Non-Veg, Categories, Highlight badges, Location Pin)
+│   ├── billing_components.py                # GST-only Tax Bill, scannable QR code generator, 30s countdown & printable PAID receipt
 │   ├── location_widget.py                   # Live GPS pinpoint detector (st.components.v2) & hero Location Pin badge
 │   ├── styles.py                            # Responsive CSS, native 50% backdrop, Cart thumbnails & Grayscale states
 │   ├── visual_assets.py                     # Static-served 12-photo landing collage & 50% food backdrop generator
@@ -59,8 +60,8 @@ Team_Project/
 │   ├── admin_app.py                         # Admin interface (CRUD, Highlight badges, Availability Toggle, Orders)
 │   └── app.py                               # Single-host router (Guest + Top-Right Admin Login + self-deleting splash)
 └── tests/
-    ├── test_api.py                          # 12 secret-free automated API, .env/TTL auth, outlet pin & restart-persistence tests
-    └── test_ui.py                           # 5 secret-free end-to-end Streamlit AppTest UI tests
+    ├── test_api.py                          # 13 secret-free automated API, .env/TTL auth, outlet pin, GST/QR billing & persistence tests
+    └── test_ui.py                           # 6 secret-free end-to-end Streamlit AppTest UI tests
 ```
 
 ## Team Roster
@@ -112,6 +113,6 @@ Team_Project/
 ## Running Tests
 
 ```powershell
-# Run all 17 secret-free automated API & UI tests
+# Run all 19 secret-free automated API & UI tests
 .venv\Scripts\python.exe -m pytest -v
 ```

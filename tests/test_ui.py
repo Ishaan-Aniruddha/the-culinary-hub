@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import time
 from pathlib import Path
 
 os.environ["MENU_POLL_INTERVAL"] = "off"
@@ -516,3 +517,79 @@ def test_guest_cart_persists_across_reopened_browser_window():
     win2_cart_md = _all_markdown_text(win2)
     assert 'class="cart-thumb-wrap"' in win2_cart_md
     assert "data:image/jpeg;base64," in win2_cart_md
+
+
+def test_guest_generate_bill_qr_payment_and_paid_receipt_ui():
+    paneer_id = next(did for did, d in MENU_STORE.items() if d["name"] == "Smoky Paneer Tikka")
+
+    at = AppTest.from_file(str(APP_PATH), default_timeout=30)
+    at.run()
+    assert not at.exception
+
+    # Guest adds dish, goes to Cart, books Table 11, and places order
+    _find_button_by_key(at, f"guest_add_{paneer_id}").click().run()
+    _find_button_by_key(at, "quick_checkout_btn").click().run()
+    at.text_input[0].set_value("Table 11")
+    at.text_input[1].set_value("Ritika Bose")
+    _find_button_by_key(at, "place_order_submit").click().run()
+    assert not at.exception
+
+    oid = next(iter(ORDER_STORE.keys()))
+    assert ORDER_STORE[oid]["status"] == "Pending"
+
+    # 1. Guest clicks Generate Bill -> marks order Completed automatically & shows GST-only Tax Bill
+    _find_button_by_key(at, f"guest_gen_bill_{oid}").click().run()
+    assert not at.exception
+    assert ORDER_STORE[oid]["status"] == "Completed"
+    assert ORDER_STORE[oid]["bill_generated"] is True
+    md_bill = _all_markdown_text(at)
+    assert "The Culinary Hub &mdash; Tax Bill" in md_bill
+    assert "GST (5%" in md_bill
+    assert "Grand Total Payable" in md_bill
+    assert not _has_button_key(at, f"guest_quick_add_submit_{oid}")
+    assert _has_button_key(at, f"guest_pay_qr_{oid}")
+
+    # 2. Guest clicks Pay -> renders scannable QR code & 30s countdown state
+    _find_button_by_key(at, f"guest_pay_qr_{oid}").click().run()
+    assert not at.exception
+    assert ORDER_STORE[oid]["payment_status"] == "Pending QR"
+    md_qr = _all_markdown_text(at)
+    assert "Scan QR Code to Pay" in md_qr
+    assert "data:image/png;base64," in md_qr
+    assert "Awaiting QR Payment" in md_qr
+
+    # 3. Simulate 30 seconds elapsed -> current tab shows "Thanks for coming! Please print your receipt." + PAID receipt,
+    #    AND immediately clears persisted guest orders so any new window starts fresh for the next guest!
+    ORDER_STORE[oid]["payment_confirm_at"] = time.time() - 1.0
+    at.run()
+    assert not at.exception
+    assert ORDER_STORE[oid]["payment_status"] == "Paid"
+    md_paid = _all_markdown_text(at)
+    assert "Thanks for coming! Please print your receipt." in md_paid
+    assert "The Culinary Hub &mdash; Official Receipt" in md_paid
+    assert '<span class="paid-stamp">PAID</span>' in md_paid
+    assert "TCH-RCPT-" in md_paid
+    assert any(btn.key == f"guest_dl_receipt_{oid}" for btn in at.get("download_button"))
+    assert GUEST_STATE_STORE["default"]["order_ids"] == []
+    assert GUEST_STATE_STORE["default"]["guest_name"] == ""
+    assert GUEST_STATE_STORE["default"]["table_number"] == ""
+
+    # 4. Clicking Done vanishes the receipt from the current Guest tab cleanly
+    _find_button_by_key(at, f"guest_done_receipt_{oid}").click().run()
+    assert not at.exception
+    assert "TCH-RCPT-" not in _all_markdown_text(at)
+
+    # 5. Opening a NEW browser window (new walk-in guest) sees ZERO previous guest orders,
+    #    while Admin's ORDER_STORE retains the permanent PAID record!
+    new_guest_win = AppTest.from_file(str(APP_PATH), default_timeout=30)
+    new_guest_win.run()
+    assert not new_guest_win.exception
+    assert new_guest_win.session_state["guest_order_ids"] == []
+    _find_button_by_key(new_guest_win, "guest_nav_orders").click().run()
+    _find_button_by_key(new_guest_win, "guest_tab_ordered").click().run()
+    assert not new_guest_win.exception
+    assert oid not in _all_markdown_text(new_guest_win)
+    assert "No active orders yet" in "\n".join(i.value for i in new_guest_win.info)
+    # Permanent record remains safely stored for Admin
+    assert oid in ORDER_STORE
+    assert ORDER_STORE[oid]["payment_status"] == "Paid"

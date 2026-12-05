@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import hmac
 import json
+import math
 import os
 import secrets
 from datetime import datetime, timezone
@@ -19,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont, UnidentifiedImageError
 
 from backend.config import (
     ADMIN_TOKEN_TTL_SECONDS,
+    GST_RATE_PERCENT,
     OUTLET_AREA,
     OUTLET_CITY,
     OUTLET_LABEL,
@@ -26,6 +28,8 @@ from backend.config import (
     OUTLET_LNG,
     OUTLET_PINCODE,
     OUTLET_STATE,
+    PAYMENT_QR_WAIT_SECONDS,
+    UPI_MERCHANT_ID,
     load_env_admin_accounts,
 )
 from backend.models import (
@@ -684,8 +688,42 @@ def _derive_order_status(items: list[dict[str, Any]]) -> str:
     return "Pending"
 
 
+def _build_upi_payload(bill_number: str, grand_total: float) -> str:
+    note = quote_plus(f"The Culinary Hub {bill_number}".strip())
+    return (
+        f"upi://pay?pa={quote_plus(UPI_MERCHANT_ID)}"
+        f"&pn=The%20Culinary%20Hub&am={grand_total:.2f}&cu=INR&tn={note}"
+    )
+
+
+def _sync_billing_totals(order: dict[str, Any]) -> None:
+    """Ensure GST-only billing fields are always populated cleanly on every order record."""
+    subtotal = round(float(order.get("total_amount", 0.0)), 2)
+    gst_rate = round(float(order.get("gst_rate", GST_RATE_PERCENT) or GST_RATE_PERCENT), 2)
+    gst_amount = round(subtotal * (gst_rate / 100.0), 2)
+    grand_total = round(subtotal + gst_amount, 2)
+
+    order["subtotal"] = subtotal
+    order["gst_rate"] = gst_rate
+    order["gst_amount"] = gst_amount
+    order["grand_total"] = grand_total
+    order.setdefault("bill_generated", False)
+    order.setdefault("bill_number", "")
+    order.setdefault("bill_generated_at", "")
+    order.setdefault("payment_status", "Unpaid")
+    order.setdefault("payment_initiated_at", "")
+    order.setdefault("payment_confirm_at", None)
+    order.setdefault("payment_remaining_seconds", 0)
+    order.setdefault("paid_at", "")
+    order.setdefault("receipt_number", "")
+    if order.get("bill_number"):
+        order["upi_payload"] = _build_upi_payload(str(order["bill_number"]), grand_total)
+    else:
+        order.setdefault("upi_payload", "")
+
+
 def _recompute_order_summary(order: dict[str, Any]) -> None:
-    """Recalculate payable total_items, total_amount, and overall order status from line items."""
+    """Recalculate payable total_items, total_amount, GST totals, and overall order status."""
     total_items = 0
     total_amount = 0.0
     for item in order["items"]:
@@ -695,6 +733,7 @@ def _recompute_order_summary(order: dict[str, Any]) -> None:
     order["total_items"] = total_items
     order["total_amount"] = total_amount
     order["status"] = _derive_order_status(order["items"])
+    _sync_billing_totals(order)
 
 
 def _copy_order(record: dict[str, Any]) -> dict[str, Any]:
@@ -760,14 +799,42 @@ class OrderDictionaryStore:
         self._item_counter = int(raw.get("item_counter", 0))
         for oid, order in orders_raw.items():
             record = _copy_order(order)
-            # Backfill item_id / status safely if loading an older record
+            # Backfill item_id / status / billing fields safely if loading an older record
             for item in record.get("items", []):
                 if not item.get("item_id"):
                     item["item_id"] = self._next_item_id()
                 item.setdefault("status", record.get("status", "Pending"))
                 item.setdefault("added_at", record.get("created_at", ""))
+            _sync_billing_totals(record)
             self.orders[oid] = record
         return True
+
+    @staticmethod
+    def _order_seq_suffix(order_id: str) -> str:
+        digits = "".join(ch for ch in order_id if ch.isdigit())
+        return digits.zfill(3) if digits else "001"
+
+    def _auto_finalize_payment_if_due(self, record: dict[str, Any]) -> bool:
+        """Automatically transition Pending QR -> Paid once the 30-second countdown elapses."""
+        _sync_billing_totals(record)
+        if record.get("payment_status") != "Pending QR":
+            record["payment_remaining_seconds"] = 0
+            return False
+
+        confirm_at = record.get("payment_confirm_at")
+        now_ts = datetime.now(timezone.utc).timestamp()
+        if confirm_at is None or now_ts >= float(confirm_at):
+            now_iso = _utc_now_iso()
+            record["payment_status"] = "Paid"
+            record["paid_at"] = now_iso
+            record["payment_remaining_seconds"] = 0
+            if not record.get("receipt_number"):
+                record["receipt_number"] = f"TCH-RCPT-{self._order_seq_suffix(record['id'])}"
+            record["updated_at"] = now_iso
+            return True
+
+        record["payment_remaining_seconds"] = max(1, int(math.ceil(float(confirm_at) - now_ts)))
+        return False
 
     def reset(self) -> None:
         with self._lock:
@@ -965,16 +1032,109 @@ class OrderDictionaryStore:
     def get_order(self, order_id: str) -> Optional[dict[str, Any]]:
         with self._lock:
             record = self.orders.get(order_id)
-            return _copy_order(record) if record is not None else None
+            if record is None:
+                return None
+            if self._auto_finalize_payment_if_due(record):
+                self._save_to_disk()
+            return _copy_order(record)
 
     def list_orders(self, status_filter: Optional[str] = None) -> list[dict[str, Any]]:
         target = status_filter.strip().lower() if status_filter and status_filter.strip() else None
         with self._lock:
+            changed = False
+            for rec in self.orders.values():
+                if self._auto_finalize_payment_if_due(rec):
+                    changed = True
+            if changed:
+                self._save_to_disk()
             records = list(self.orders.values())
         if target:
             records = [r for r in records if r["status"].lower() == target]
         records.sort(key=lambda r: r["id"], reverse=True)
         return [_copy_order(r) for r in records]
+
+    def generate_bill(self, order_id: str) -> Optional[dict[str, Any]]:
+        """Guest self-service bill generation: marks order Completed (frees table) and adds GST only."""
+        now = _utc_now_iso()
+        with self._lock:
+            existing = self.orders.get(order_id)
+            if existing is None:
+                return None
+            if existing["status"] == "Cancelled":
+                raise ValueError("Cannot generate a bill for a cancelled order.")
+
+            active_items = [it for it in existing["items"] if it.get("status") != "Cancelled"]
+            if not active_items:
+                raise ValueError("Cannot generate a bill for an order with no active items.")
+
+            if existing.get("bill_generated"):
+                if self._auto_finalize_payment_if_due(existing):
+                    self._save_to_disk()
+                return _copy_order(existing)
+
+            # Mark every active line item & the order Completed automatically without Admin intervention
+            for item in active_items:
+                item["status"] = "Completed"
+            _recompute_order_summary(existing)
+            existing["status"] = "Completed"
+            existing["bill_generated"] = True
+            existing["bill_number"] = f"TCH-BILL-{self._order_seq_suffix(order_id)}"
+            existing["bill_generated_at"] = now
+            existing["payment_status"] = "Unpaid"
+            existing["payment_remaining_seconds"] = 0
+            existing["updated_at"] = now
+            _sync_billing_totals(existing)
+            self._save_to_disk()
+            return _copy_order(existing)
+
+    def initiate_payment(
+        self,
+        order_id: str,
+        wait_seconds: Optional[int] = None,
+    ) -> Optional[dict[str, Any]]:
+        """Start QR payment for a billed order; auto-updates to Paid with receipt after 30 seconds."""
+        now_dt = datetime.now(timezone.utc)
+        now_iso = now_dt.isoformat(timespec="seconds")
+        duration = PAYMENT_QR_WAIT_SECONDS if wait_seconds is None else max(0, int(wait_seconds))
+
+        with self._lock:
+            existing = self.orders.get(order_id)
+            if existing is None:
+                return None
+            if existing["status"] == "Cancelled":
+                raise ValueError("Cannot pay for a cancelled order.")
+
+            # Ensure bill is generated & order is Completed before starting payment
+            if not existing.get("bill_generated"):
+                active_items = [it for it in existing["items"] if it.get("status") != "Cancelled"]
+                if not active_items:
+                    raise ValueError("Cannot pay for an order with no active items.")
+                for item in active_items:
+                    item["status"] = "Completed"
+                _recompute_order_summary(existing)
+                existing["status"] = "Completed"
+                existing["bill_generated"] = True
+                existing["bill_number"] = f"TCH-BILL-{self._order_seq_suffix(order_id)}"
+                existing["bill_generated_at"] = now_iso
+                _sync_billing_totals(existing)
+
+            if existing.get("payment_status") == "Paid":
+                return _copy_order(existing)
+
+            if existing.get("payment_status") == "Pending QR":
+                if self._auto_finalize_payment_if_due(existing):
+                    self._save_to_disk()
+                return _copy_order(existing)
+
+            existing["payment_status"] = "Pending QR"
+            existing["payment_initiated_at"] = now_iso
+            existing["payment_confirm_at"] = now_dt.timestamp() + duration
+            existing["payment_remaining_seconds"] = duration
+            existing["updated_at"] = now_iso
+            _sync_billing_totals(existing)
+            self._auto_finalize_payment_if_due(existing)
+            self._save_to_disk()
+            return _copy_order(existing)
 
     def update_status(self, order_id: str, payload: OrderStatusUpdate) -> Optional[dict[str, Any]]:
         now = _utc_now_iso()

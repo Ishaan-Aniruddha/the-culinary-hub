@@ -31,7 +31,17 @@ from frontend.api_client import (
     fetch_guest_state,
     fetch_order,
     fetch_options,
+    generate_order_bill,
+    initiate_order_payment,
     save_guest_state,
+)
+from frontend.billing_components import (
+    build_paid_receipt_html,
+    build_printable_receipt_document,
+    build_qr_payment_panel_html,
+    build_tax_bill_html,
+    mount_qr_countdown_timer,
+    render_print_receipt_button,
 )
 from frontend.icons import (
     svg_ban,
@@ -99,7 +109,8 @@ def _init_state() -> None:
         "guest_view": "menu",  # "menu" | "orders"
         "guest_orders_tab": "cart",  # "cart" | "ordered" | "cancelled"
         "guest_cart": {},  # dict[dish_id, quantity]
-        "guest_order_ids": [],  # orders placed in this session
+        "guest_order_ids": [],  # active unpaid orders placed in this session
+        "guest_paid_receipts": {},  # ephemeral in-tab PAID receipts shown only until guest prints/finishes (never persisted)
         "guest_append_order_id": None,  # set when browsing Menu Card to add more items to an existing order
         "guest_flash": None,
         "guest_name": "",
@@ -117,11 +128,46 @@ def _init_state() -> None:
             st.session_state["guest_cart"] = {
                 str(k): int(v) for k, v in (saved.get("cart") or {}).items() if int(v) > 0
             }
-            st.session_state["guest_order_ids"] = list(saved.get("order_ids") or [])
-            st.session_state["guest_name"] = str(saved.get("guest_name") or "")
-            st.session_state["guest_table"] = str(saved.get("table_number") or "")
-            st.session_state["guest_notes"] = str(saved.get("notes") or "")
-            st.session_state["guest_append_order_id"] = saved.get("append_order_id") or None
+            saved_order_ids = list(saved.get("order_ids") or [])
+            # On a brand-new window, silently drop any orders already PAID so a new guest starts fresh
+            active_ids: list[str] = []
+            had_paid = False
+            for oid in saved_order_ids:
+                try:
+                    ord_rec = fetch_order(oid)
+                except MenuAPIError:
+                    had_paid = True
+                    continue
+                if ord_rec.get("payment_status") == "Paid":
+                    had_paid = True
+                else:
+                    active_ids.append(oid)
+
+            has_unpaid_ordered = False
+            for oid in active_ids:
+                try:
+                    if fetch_order(oid).get("status") != "Cancelled":
+                        has_unpaid_ordered = True
+                        break
+                except MenuAPIError:
+                    continue
+
+            if had_paid and not has_unpaid_ordered:
+                # Previous guest paid and left -> wipe leftover session fields cleanly for the new guest
+                st.session_state["guest_order_ids"] = []
+                st.session_state["guest_name"] = ""
+                st.session_state["guest_table"] = ""
+                st.session_state["guest_notes"] = ""
+                st.session_state["guest_append_order_id"] = None
+                _persist_guest_state()
+            else:
+                st.session_state["guest_order_ids"] = active_ids
+                st.session_state["guest_name"] = str(saved.get("guest_name") or "")
+                st.session_state["guest_table"] = str(saved.get("table_number") or "")
+                st.session_state["guest_notes"] = str(saved.get("notes") or "")
+                st.session_state["guest_append_order_id"] = saved.get("append_order_id") or None
+                if had_paid:
+                    _persist_guest_state()
         except MenuAPIError:
             pass
         st.session_state["guest_state_loaded"] = True
@@ -160,18 +206,47 @@ def _remove_item(dish_id: str) -> None:
 
 
 def _load_guest_orders() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Fetch guest's placed orders split cleanly into (ordered_list, cancelled_list)."""
+    """Fetch guest's active unpaid orders; once an order is Paid, purge it from persisted Guest state
+    so any new browser window starts fresh for the next guest while keeping a one-time printable
+    receipt in the current tab's memory only."""
     ordered_list: list[dict[str, Any]] = []
     cancelled_list: list[dict[str, Any]] = []
-    for oid in st.session_state.get("guest_order_ids", []):
+    remaining_ids: list[str] = []
+    newly_paid = False
+
+    paid_receipts: dict[str, dict[str, Any]] = st.session_state.setdefault("guest_paid_receipts", {})
+
+    for oid in list(st.session_state.get("guest_order_ids", [])):
         try:
             order = fetch_order(oid)
         except MenuAPIError:
             continue
+
+        if order.get("payment_status") == "Paid":
+            # Keep receipt in-memory ONLY for this tab so guest can print it; remove from persisted state!
+            paid_receipts[oid] = order
+            newly_paid = True
+            continue
+
+        remaining_ids.append(oid)
         if order.get("status") == "Cancelled":
             cancelled_list.append(order)
         else:
             ordered_list.append(order)
+
+    if newly_paid:
+        if not ordered_list:
+            # All active orders for this guest are now paid -> clear persisted session completely for next guest
+            st.session_state["guest_order_ids"] = []
+            st.session_state["guest_name"] = ""
+            st.session_state["guest_table"] = ""
+            st.session_state["guest_notes"] = ""
+            st.session_state["guest_append_order_id"] = None
+            cancelled_list = []
+        else:
+            st.session_state["guest_order_ids"] = remaining_ids
+        _persist_guest_state()
+
     return ordered_list, cancelled_list
 
 
@@ -668,12 +743,49 @@ def _render_guest_ordered_live_tab() -> None:
             st.rerun()
 
     ordered_list, _ = _load_guest_orders()
-    if not ordered_list:
+    paid_receipts: dict[str, dict[str, Any]] = st.session_state.get("guest_paid_receipts") or {}
+    outlet_label = str((st.session_state.get("outlet_location") or {}).get("display_label") or "")
+
+    # Show any just-paid receipt ONLY in this current browser tab so the guest can print/download it,
+    # then vanish completely once they click Done or open a new window (records remain safely with Admin).
+    for paid_oid, paid_order in list(paid_receipts.items()):
         with st.container(border=True):
-            st.info("No active or completed orders yet. Add items to your Cart and place an order!")
-            if st.button("Browse Menu Card", key="ordered_browse_btn", type="primary", icon=":material/restaurant_menu:"):
-                st.session_state["guest_view"] = "menu"
-                st.rerun()
+            st.markdown(build_paid_receipt_html(paid_order, outlet_label), unsafe_allow_html=True)
+            receipt_doc = build_printable_receipt_document(paid_order, outlet_label)
+            receipt_no = str(paid_order.get("receipt_number") or f"TCH-RCPT-{paid_oid}")
+            p_col, dl_col, done_col = st.columns([1.2, 1.2, 1.1], gap="small")
+            with p_col:
+                render_print_receipt_button(receipt_doc, paid_oid)
+            with dl_col:
+                st.download_button(
+                    "Download Receipt",
+                    data=receipt_doc.encode("utf-8"),
+                    file_name=f"{receipt_no}.html",
+                    mime="text/html",
+                    key=f"guest_dl_receipt_{paid_oid}",
+                    icon=":material/download:",
+                    width="stretch",
+                )
+            with done_col:
+                if st.button(
+                    "Done",
+                    key=f"guest_done_receipt_{paid_oid}",
+                    icon=":material/check_circle:",
+                    help="Close receipt and clear Guest View for the next guest",
+                    width="stretch",
+                ):
+                    st.session_state["guest_paid_receipts"].pop(paid_oid, None)
+                    if not st.session_state["guest_paid_receipts"] and not ordered_list:
+                        st.session_state["guest_view"] = "menu"
+                    st.rerun()
+
+    if not ordered_list:
+        if not paid_receipts:
+            with st.container(border=True):
+                st.info("No active orders yet. Add items to your Cart and place an order!")
+                if st.button("Browse Menu Card", key="ordered_browse_btn", type="primary", icon=":material/restaurant_menu:"):
+                    st.session_state["guest_view"] = "menu"
+                    st.rerun()
         return
 
     try:
@@ -688,55 +800,121 @@ def _render_guest_ordered_live_tab() -> None:
 
     for order in ordered_list:
         oid = order["id"]
+        is_completed = order.get("status") == "Completed"
+        bill_generated = bool(order.get("bill_generated"))
+        payment_status = str(order.get("payment_status") or "Unpaid")
+
         with st.container(border=True):
             st.markdown(build_order_header_html(order), unsafe_allow_html=True)
 
-            # Render each ordered item separately with its own status and Pending-only Delete button
-            for item in order.get("items", []):
-                iid = item["item_id"]
-                item_status = item.get("status", "Pending")
-                row_col, act_col = st.columns([4.1, 1.05], gap="small")
-                with row_col:
-                    st.markdown(build_order_item_row_html(item), unsafe_allow_html=True)
-                with act_col:
-                    if item_status == "Pending":
+            # Show itemized status rows until the formal GST Bill / PAID Receipt takes over
+            if not bill_generated:
+                for item in order.get("items", []):
+                    iid = item["item_id"]
+                    item_status = item.get("status", "Pending")
+                    row_col, act_col = st.columns([4.1, 1.05], gap="small")
+                    with row_col:
+                        st.markdown(build_order_item_row_html(item), unsafe_allow_html=True)
+                    with act_col:
+                        if item_status == "Pending" and not is_completed:
+                            if st.button(
+                                "Delete",
+                                key=f"guest_del_item_{oid}_{iid}",
+                                icon=":material/delete:",
+                                width="stretch",
+                            ):
+                                try:
+                                    updated = delete_order_item(oid, iid)
+                                    if updated.get("status") == "Cancelled":
+                                        st.session_state["guest_flash"] = (
+                                            f"Removed '{item['name']}'. All items removed, so Order {oid} moved to Cancelled."
+                                        )
+                                        st.session_state["guest_orders_tab"] = "cancelled"
+                                    else:
+                                        st.session_state["guest_flash"] = (
+                                            f"Removed '{item['name']}' from Order {oid}."
+                                        )
+                                    st.rerun()
+                                except MenuAPIError as exc:
+                                    st.error(str(exc))
+
+                st.markdown(build_order_total_html(order), unsafe_allow_html=True)
+
+            if is_completed:
+                table_esc = html.escape(str(order.get("table_number", "")))
+                if not bill_generated:
+                    st.markdown(
+                        f'<div class="order-closed-note">'
+                        f"Order Completed &mdash; Guests have left and Table {table_esc} is now free. "
+                        f"No further items can be added to this closed order."
+                        f"</div>",
+                        unsafe_allow_html=True,
+                    )
+                    st.divider()
+                    _, gb_col = st.columns([2.6, 1.4], gap="small")
+                    with gb_col:
                         if st.button(
-                            "Delete",
-                            key=f"guest_del_item_{oid}_{iid}",
-                            icon=":material/delete:",
+                            "Generate Bill",
+                            key=f"guest_gen_bill_{oid}",
+                            type="primary",
+                            icon=":material/receipt_long:",
                             width="stretch",
                         ):
                             try:
-                                updated = delete_order_item(oid, iid)
-                                if updated.get("status") == "Cancelled":
-                                    st.session_state["guest_flash"] = (
-                                        f"Removed '{item['name']}'. All items removed, so Order {oid} moved to Cancelled."
-                                    )
-                                    st.session_state["guest_orders_tab"] = "cancelled"
-                                else:
-                                    st.session_state["guest_flash"] = (
-                                        f"Removed '{item['name']}' from Order {oid}."
-                                    )
+                                generate_order_bill(oid)
                                 st.rerun()
                             except MenuAPIError as exc:
                                 st.error(str(exc))
-
-            st.markdown(build_order_total_html(order), unsafe_allow_html=True)
-
-            is_completed = order.get("status") == "Completed"
-            if is_completed:
-                table_esc = html.escape(str(order.get("table_number", "")))
-                st.markdown(
-                    f'<div class="order-closed-note">'
-                    f"Order Completed &mdash; Guests have left and Table {table_esc} is now free. "
-                    f"No further items can be added to this closed order."
-                    f"</div>",
-                    unsafe_allow_html=True,
-                )
+                elif payment_status == "Paid":
+                    st.markdown(build_paid_receipt_html(order, outlet_label), unsafe_allow_html=True)
+                    receipt_doc = build_printable_receipt_document(order, outlet_label)
+                    receipt_no = str(order.get("receipt_number") or f"TCH-RCPT-{oid}")
+                    p_col, dl_col = st.columns(2, gap="small")
+                    with p_col:
+                        render_print_receipt_button(receipt_doc, oid)
+                    with dl_col:
+                        st.download_button(
+                            "Download Receipt",
+                            data=receipt_doc.encode("utf-8"),
+                            file_name=f"{receipt_no}.html",
+                            mime="text/html",
+                            key=f"guest_dl_receipt_{oid}",
+                            icon=":material/download:",
+                            width="stretch",
+                        )
+                elif payment_status == "Pending QR":
+                    st.markdown(build_tax_bill_html(order, outlet_label), unsafe_allow_html=True)
+                    st.markdown(build_qr_payment_panel_html(order), unsafe_allow_html=True)
+                    if mount_qr_countdown_timer(order):
+                        st.rerun()
+                else:
+                    # Bill generated with GST only, awaiting Guest to click Pay
+                    st.markdown(
+                        f'<div class="order-closed-note">'
+                        f"Order Completed &mdash; Table {table_esc} is now free. Review your bill (with GST) below and click Pay."
+                        f"</div>",
+                        unsafe_allow_html=True,
+                    )
+                    st.markdown(build_tax_bill_html(order, outlet_label), unsafe_allow_html=True)
+                    grand_total = float(order.get("grand_total", order.get("total_amount", 0.0)))
+                    _, pay_col, _ = st.columns([1.0, 2.0, 1.0], gap="small")
+                    with pay_col:
+                        if st.button(
+                            f"Pay {format_price(grand_total)}",
+                            key=f"guest_pay_qr_{oid}",
+                            type="primary",
+                            icon=":material/qr_code_2:",
+                            width="stretch",
+                        ):
+                            try:
+                                initiate_order_payment(oid)
+                                st.rerun()
+                            except MenuAPIError as exc:
+                                st.error(str(exc))
             else:
                 st.divider()
-                # Allow adding more items while order is active (Pending, Preparing, Ready, or Served)
-                add_left, add_right = st.columns([2.6, 1.3], gap="small")
+                # Active order (Pending, Preparing, Ready, or Served): Add More OR Generate Bill directly
+                add_left, add_mid, bill_right = st.columns([2.15, 1.25, 1.2], gap="small")
                 with add_left:
                     with st.expander(f"Add More Items to {oid}", expanded=False, icon=":material/add_circle:"):
                         if not avail_ids:
@@ -780,7 +958,7 @@ def _render_guest_ordered_live_tab() -> None:
                                         st.rerun()
                                     except MenuAPIError as exc:
                                         st.error(str(exc))
-                with add_right:
+                with add_mid:
                     if st.button(
                         "Add from Menu Card",
                         key=f"guest_browse_append_{oid}",
@@ -791,6 +969,26 @@ def _render_guest_ordered_live_tab() -> None:
                         _persist_guest_state()
                         st.session_state["guest_view"] = "menu"
                         st.rerun()
+                with bill_right:
+                    if st.button(
+                        "Generate Bill",
+                        key=f"guest_gen_bill_{oid}",
+                        type="primary",
+                        icon=":material/receipt_long:",
+                        help="Marks this order Completed, frees the table, and displays your bill with GST",
+                        width="stretch",
+                    ):
+                        try:
+                            generate_order_bill(oid)
+                            if st.session_state.get("guest_append_order_id") == oid:
+                                st.session_state["guest_append_order_id"] = None
+                                _persist_guest_state()
+                            st.session_state["guest_flash"] = (
+                                f"Bill generated for Order {oid}! Order marked Completed and table freed."
+                            )
+                            st.rerun()
+                        except MenuAPIError as exc:
+                            st.error(str(exc))
 
 
 @st.fragment(run_every=ORDER_POLL_EVERY)

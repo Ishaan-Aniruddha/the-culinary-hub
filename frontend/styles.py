@@ -992,6 +992,188 @@ RESPONSIVE_CSS = """
         font-weight: 600;
     }
 
+    /* Guest Self-Service GST Bill, QR Payment & Official Paid Receipt */
+    .pay-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.73rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+
+    .pay-unpaid {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fcd34d;
+    }
+
+    .pay-pending-qr {
+        background: #e0f2fe;
+        color: #075985;
+        border: 1px solid #7dd3fc;
+    }
+
+    .pay-paid {
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #86efac;
+    }
+
+    .bill-sheet {
+        background: #fffdf9;
+        border: 1.5px solid #d4bfa4;
+        border-radius: 14px;
+        padding: 1.05rem 1.2rem;
+        margin: 0.6rem 0;
+        box-shadow: 0 6px 18px rgba(41, 23, 17, 0.07);
+    }
+
+    .bill-sheet-paid {
+        border-color: #86efac;
+        background: linear-gradient(180deg, #f0fdf4 0%, #fffdf9 28%);
+    }
+
+    .bill-brand-head {
+        text-align: center;
+        border-bottom: 1.5px double #d4bfa4;
+        padding-bottom: 0.6rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .bill-brand-title {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.18rem;
+        font-weight: 700;
+        color: #291711;
+        margin: 0;
+    }
+
+    .bill-brand-sub {
+        font-size: 0.78rem;
+        color: #57534e;
+        margin-top: 0.16rem;
+    }
+
+    .bill-meta-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.4rem 1rem;
+        font-size: 0.82rem;
+        color: #44403c;
+        margin-bottom: 0.55rem;
+    }
+
+    .bill-summary-box {
+        border-top: 1px dashed #d4bfa4;
+        margin-top: 0.5rem;
+        padding-top: 0.55rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.28rem;
+        font-size: 0.88rem;
+    }
+
+    .bill-summary-line {
+        display: flex;
+        justify-content: space-between;
+        color: #44403c;
+    }
+
+    .bill-summary-grand {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #9a3412;
+        border-top: 1.5px solid #d4bfa4;
+        margin-top: 0.25rem;
+        padding-top: 0.42rem;
+    }
+
+    .qr-pay-box {
+        background: linear-gradient(180deg, #fffbeb 0%, #fffdf9 100%);
+        border: 1.5px solid #f59e0b;
+        border-radius: 14px;
+        padding: 1.1rem;
+        margin: 0.65rem 0;
+        text-align: center;
+    }
+
+    .qr-pay-title {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: #7c2d12;
+        margin: 0 0 0.25rem 0;
+    }
+
+    .qr-pay-img {
+        width: 210px;
+        max-width: 72vw;
+        height: auto;
+        border-radius: 12px;
+        border: 2px solid #e4d8c8;
+        padding: 6px;
+        background: #ffffff;
+        box-shadow: 0 8px 20px rgba(41, 23, 17, 0.12);
+        margin: 0.55rem auto;
+        display: block;
+    }
+
+    .qr-pay-amount {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #9a3412;
+        margin: 0.2rem 0;
+    }
+
+    .qr-pay-meta {
+        font-size: 0.8rem;
+        color: #57534e;
+    }
+
+    .paid-thanks-banner {
+        background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+        color: #ffffff;
+        border-radius: 12px;
+        padding: 0.85rem 1.1rem;
+        margin: 0.55rem 0 0.7rem 0;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(21, 128, 61, 0.22);
+    }
+
+    .paid-thanks-title {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.08rem;
+        font-weight: 700;
+        margin: 0;
+        color: #ffffff;
+    }
+
+    .paid-thanks-sub {
+        font-size: 0.82rem;
+        color: #dcfce7;
+        margin: 0.2rem 0 0 0;
+    }
+
+    .paid-stamp {
+        display: inline-block;
+        padding: 0.18rem 0.75rem;
+        border: 2px solid #15803d;
+        border-radius: 8px;
+        color: #15803d;
+        font-size: 0.82rem;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        background: #dcfce7;
+    }
+
     .order-meta-line {
         font-size: 0.85rem;
         color: var(--text-muted);
