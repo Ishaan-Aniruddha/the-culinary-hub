@@ -43,6 +43,11 @@ from frontend.icons import (
     svg_menu_book,
     svg_receipt,
 )
+from frontend.location_widget import (
+    build_hero_location_pin_html,
+    sync_and_resolve_outlet_location,
+    trigger_live_pinpoint_refresh,
+)
 from frontend.menu_components import (
     build_order_card_html,
     build_order_header_html,
@@ -844,7 +849,16 @@ def render_guest_interface(on_open_admin: Optional[Callable[[], None]] = None) -
     _init_state()
 
     if on_open_admin is not None:
-        _, admin_btn_col = st.columns([5.2, 1], gap="small")
+        _, pin_btn_col, admin_btn_col = st.columns([4.1, 1.1, 1.0], gap="small")
+        with pin_btn_col:
+            st.button(
+                "Pinpoint",
+                key="top_right_pinpoint_btn",
+                icon=":material/my_location:",
+                help="Detect exact pinpoint GPS location of this outlet area",
+                width="stretch",
+                on_click=trigger_live_pinpoint_refresh,
+            )
         with admin_btn_col:
             st.button(
                 "Admin",
@@ -881,6 +895,8 @@ def render_guest_interface(on_open_admin: Optional[Callable[[], None]] = None) -
     all_dishes_by_id = {d["id"]: d for d in all_dishes}
     available_count = sum(1 for d in all_dishes if d.get("is_available", True))
     total_qty, total_amount = _cart_totals(all_dishes_by_id)
+    outlet = sync_and_resolve_outlet_location(allow_auto_probe=True)
+    location_pin_html = build_hero_location_pin_html(outlet)
 
     if total_qty > 0:
         stat_html = (
@@ -897,6 +913,7 @@ def render_guest_interface(on_open_admin: Optional[Callable[[], None]] = None) -
                 <span class="menu-hero-icon">{svg_logo(28)}</span>
                 <div>
                     <h1 class="menu-hero-title">The Culinary Hub</h1>
+                    {location_pin_html}
                 </div>
             </div>
             <div class="menu-hero-stat">{stat_html}</div>

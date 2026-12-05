@@ -22,6 +22,7 @@ from frontend.api_client import (
     API_BASE_URL,
     MenuAPIError,
     check_health,
+    clear_outlet_pin,
     create_dish,
     delete_dish,
     delete_order,
@@ -29,6 +30,7 @@ from frontend.api_client import (
     fetch_dish,
     fetch_options,
     fetch_orders,
+    save_outlet_location,
     set_dish_availability,
     update_dish,
     update_order_item_status,
@@ -42,6 +44,11 @@ from frontend.icons import (
     svg_plus_circle,
     svg_receipt,
     svg_shield,
+)
+from frontend.location_widget import (
+    build_hero_location_pin_html,
+    sync_and_resolve_outlet_location,
+    trigger_live_pinpoint_refresh,
 )
 from frontend.menu_components import (
     CURRENCY,
@@ -168,7 +175,143 @@ def _render_admin_item_actions(dish: dict[str, Any]) -> None:
                 st.rerun()
 
 
-def _render_browse_view(options: dict[str, list[str]]) -> None:
+def _render_outlet_pin_manager(outlet: dict[str, Any]) -> None:
+    """Collapsible Admin control to inspect, pin, or auto-detect the outlet's exact location."""
+    with st.expander(
+        "Outlet Location Pin — Branch & Exact GPS Coordinates",
+        icon=":material/location_on:",
+        expanded=False,
+    ):
+        status_note = (
+            "Pinned Official Outlet (shown to all Guests)"
+            if outlet.get("is_custom_pinned")
+            else f"Auto-Detected ({str(outlet.get('source') or 'default').upper()})"
+        )
+        st.caption(f"Current Status: **{status_note}**  |  Map Pin: {outlet.get('maps_url', '')}")
+        prefill = st.session_state.get("last_detected_gps") or outlet
+
+        with st.form("admin_outlet_pin_form"):
+            r1c1, r1c2 = st.columns([1.4, 1.6])
+            with r1c1:
+                outlet_label = st.text_input(
+                    "Outlet Branch Label (optional)",
+                    value=str(outlet.get("outlet_label") or ""),
+                    placeholder="e.g., Salt Lake Sector V Outlet",
+                )
+            with r1c2:
+                area = st.text_input(
+                    "Exact Area / Street / Locality *",
+                    value=str(prefill.get("area") or outlet.get("area") or ""),
+                    placeholder="e.g., Action Area I, New Town",
+                )
+
+            r2c1, r2c2, r2c3 = st.columns([1.2, 1.2, 0.9])
+            with r2c1:
+                city = st.text_input(
+                    "City *",
+                    value=str(prefill.get("city") or outlet.get("city") or ""),
+                    placeholder="e.g., Kolkata",
+                )
+            with r2c2:
+                state = st.text_input(
+                    "State",
+                    value=str(prefill.get("state") or outlet.get("state") or ""),
+                    placeholder="e.g., West Bengal",
+                )
+            with r2c3:
+                pincode = st.text_input(
+                    "PIN Code",
+                    value=str(prefill.get("pincode") or outlet.get("pincode") or ""),
+                    placeholder="e.g., 700156",
+                )
+
+            lat_val = prefill.get("latitude") if prefill.get("latitude") is not None else outlet.get("latitude")
+            lng_val = prefill.get("longitude") if prefill.get("longitude") is not None else outlet.get("longitude")
+            r3c1, r3c2 = st.columns(2)
+            with r3c1:
+                lat_raw = st.text_input(
+                    "Latitude (exact GPS pin)",
+                    value="" if lat_val is None else str(lat_val),
+                    placeholder="e.g., 22.574400",
+                )
+            with r3c2:
+                lng_raw = st.text_input(
+                    "Longitude (exact GPS pin)",
+                    value="" if lng_val is None else str(lng_val),
+                    placeholder="e.g., 88.433900",
+                )
+
+            save_pin = st.form_submit_button(
+                "Save & Lock Official Outlet Pin",
+                type="primary",
+                icon=":material/push_pin:",
+                width="stretch",
+            )
+
+        if save_pin:
+            if not area.strip() and not city.strip():
+                st.error("Please enter at least the Area or City to pin the outlet location.")
+            else:
+                parsed_lat: Optional[float] = None
+                parsed_lng: Optional[float] = None
+                coord_err = False
+                if lat_raw.strip() or lng_raw.strip():
+                    try:
+                        parsed_lat = float(lat_raw.strip())
+                        parsed_lng = float(lng_raw.strip())
+                    except ValueError:
+                        st.error("Latitude and Longitude must both be valid decimal numbers.")
+                        coord_err = True
+                if not coord_err:
+                    try:
+                        save_outlet_location(
+                            {
+                                "outlet_label": outlet_label.strip(),
+                                "area": area.strip(),
+                                "city": city.strip(),
+                                "state": state.strip(),
+                                "pincode": pincode.strip(),
+                                "full_address": ", ".join(
+                                    p for p in (outlet_label.strip(), area.strip(), city.strip(), state.strip(), pincode.strip()) if p
+                                ),
+                                "latitude": parsed_lat,
+                                "longitude": parsed_lng,
+                                "source": "custom",
+                                "is_custom_pinned": True,
+                            }
+                        )
+                        st.session_state["admin_flash"] = "Updated official Outlet Location Pin for all Guests."
+                        st.rerun()
+                    except MenuAPIError as exc:
+                        st.error(str(exc))
+
+        act1, act2 = st.columns(2, gap="small")
+        with act1:
+            st.button(
+                "Detect Live GPS Pin Now",
+                key="admin_detect_gps_btn",
+                icon=":material/my_location:",
+                width="stretch",
+                on_click=trigger_live_pinpoint_refresh,
+            )
+        with act2:
+            if st.button(
+                "Reset to Auto-Detect",
+                key="admin_reset_pin_btn",
+                icon=":material/restart_alt:",
+                width="stretch",
+            ):
+                try:
+                    clear_outlet_pin()
+                    trigger_live_pinpoint_refresh()
+                    st.session_state["admin_flash"] = "Outlet pin reset to live automatic GPS detection."
+                    st.rerun()
+                except MenuAPIError as exc:
+                    st.error(str(exc))
+
+
+def _render_browse_view(options: dict[str, list[str]], outlet: dict[str, Any]) -> None:
+    _render_outlet_pin_manager(outlet)
     dishes = render_filter_bar_and_fetch(options, prefix="admin_filter")
     if dishes is None:
         return
@@ -775,6 +918,8 @@ def render_admin_interface(
 
     dish_count = health.get("dish_count", 0)
     order_count = health.get("order_count", 0)
+    outlet = sync_and_resolve_outlet_location(allow_auto_probe=True)
+    location_pin_html = build_hero_location_pin_html(outlet)
 
     st.markdown(
         f"""
@@ -784,6 +929,7 @@ def render_admin_interface(
                 <div>
                     <span class="role-badge">{svg_shield(13, '#ffedd5')}<span>Admin Portal &bull; {html.escape(admin_username)}</span></span>
                     <h1 class="menu-hero-title">The Culinary Hub</h1>
+                    {location_pin_html}
                 </div>
             </div>
             <div class="menu-hero-stat">
@@ -839,7 +985,7 @@ def render_admin_interface(
 
     view = st.session_state["admin_view"]
     if view == "browse":
-        _render_browse_view(options)
+        _render_browse_view(options, outlet)
     elif view == "add":
         _render_add_view(options)
     elif view == "orders":

@@ -16,6 +16,10 @@ from frontend.admin_app import render_admin_interface
 from frontend.api_client import MenuAPIError, admin_login, admin_logout, admin_verify
 from frontend.guest_app import render_guest_interface
 from frontend.icons import svg_logo, svg_shield
+from frontend.location_widget import (
+    build_hero_location_pin_html,
+    sync_and_resolve_outlet_location,
+)
 from frontend.styles import RESPONSIVE_CSS
 from frontend.visual_assets import (
     build_food_backdrop_css,
@@ -85,6 +89,9 @@ def _render_admin_login() -> None:
             on_click=_back_to_guest,
         )
 
+    outlet = sync_and_resolve_outlet_location(allow_auto_probe=False)
+    location_pin_html = build_hero_location_pin_html(outlet)
+
     st.markdown(
         f"""
         <div class="menu-hero menu-hero-admin">
@@ -93,6 +100,7 @@ def _render_admin_login() -> None:
                 <div>
                     <span class="role-badge">{svg_shield(13, '#ffedd5')}<span>Admin Verification</span></span>
                     <h1 class="menu-hero-title">The Culinary Hub</h1>
+                    {location_pin_html}
                 </div>
             </div>
         </div>

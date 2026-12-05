@@ -13,10 +13,21 @@ from io import BytesIO
 from pathlib import Path
 from threading import RLock
 from typing import Any, Optional
+from urllib.parse import quote_plus
 
 from PIL import Image, ImageDraw, ImageFont, UnidentifiedImageError
 
-from backend.config import ADMIN_TOKEN_TTL_SECONDS, load_env_admin_accounts
+from backend.config import (
+    ADMIN_TOKEN_TTL_SECONDS,
+    OUTLET_AREA,
+    OUTLET_CITY,
+    OUTLET_LABEL,
+    OUTLET_LAT,
+    OUTLET_LNG,
+    OUTLET_PINCODE,
+    OUTLET_STATE,
+    load_env_admin_accounts,
+)
 from backend.models import (
     CATEGORIES,
     CUISINES,
@@ -32,6 +43,7 @@ from backend.models import (
     OrderCreate,
     OrderItemCreate,
     OrderStatusUpdate,
+    OutletLocationUpdate,
 )
 
 MAX_IMAGE_WIDTH = 960
@@ -44,6 +56,7 @@ PHOTOS_DIR = BACKEND_DIR / "photos"
 MENU_DATA_FILE = DATA_DIR / "menu_data.json"
 ORDERS_DATA_FILE = DATA_DIR / "orders_data.json"
 GUEST_STATE_DATA_FILE = DATA_DIR / "guest_state_data.json"
+OUTLET_DATA_FILE = DATA_DIR / "outlet_data.json"
 
 MIME_TO_EXT = {
     "image/jpeg": ".jpg",
@@ -1180,3 +1193,197 @@ class GuestStateDictionaryStore:
 
 guest_state_store = GuestStateDictionaryStore()
 GUEST_STATE_STORE: dict[str, dict[str, Any]] = guest_state_store.states
+
+
+class OutletLocationStore:
+    """Thread-safe dictionary store persisting the exact outlet pinpoint location."""
+
+    def __init__(
+        self,
+        data_file: Optional[Path] = OUTLET_DATA_FILE,
+        persist: bool = True,
+    ) -> None:
+        self._lock = RLock()
+        self.data_file = data_file
+        self.persist = persist
+        self.outlet: dict[str, Any] = self._default_record()
+        if self.persist and self.data_file is not None and self.data_file.is_file():
+            self._load_from_disk()
+
+    @staticmethod
+    def _build_computed(record: dict[str, Any]) -> dict[str, Any]:
+        label = str(record.get("outlet_label") or "").strip()
+        area = str(record.get("area") or "").strip()
+        city = str(record.get("city") or "").strip()
+        state = str(record.get("state") or "").strip()
+        pincode = str(record.get("pincode") or "").strip()
+        full_address = str(record.get("full_address") or "").strip()
+        lat = record.get("latitude")
+        lng = record.get("longitude")
+
+        parts: list[str] = []
+        seen_lower: list[str] = []
+
+        def _append_unique(val: str) -> None:
+            cleaned = val.strip(" ,-")
+            if not cleaned:
+                return
+            low = cleaned.lower()
+            if any(low in existing or existing in low for existing in seen_lower):
+                return
+            seen_lower.append(low)
+            parts.append(cleaned)
+
+        if label:
+            _append_unique(label)
+        if area:
+            for chunk in area.split(","):
+                _append_unique(chunk)
+        if city:
+            _append_unique(city)
+        if not parts and state:
+            _append_unique(state)
+
+        display_core = ", ".join(parts) if parts else "Detecting exact outlet location..."
+        if pincode and pincode not in display_core and parts:
+            display_label = f"{display_core} — {pincode}"
+        else:
+            display_label = display_core
+
+        coords_label = ""
+        if lat is not None and lng is not None:
+            lat_f = round(float(lat), 6)
+            lng_f = round(float(lng), 6)
+            ns = "N" if lat_f >= 0 else "S"
+            ew = "E" if lng_f >= 0 else "W"
+            coords_label = f"{abs(lat_f):.4f}° {ns}, {abs(lng_f):.4f}° {ew}"
+            maps_url = f"https://www.google.com/maps/search/?api=1&query={lat_f:.6f},{lng_f:.6f}"
+        elif parts or full_address:
+            query = full_address or display_label
+            maps_url = f"https://www.google.com/maps/search/?api=1&query={quote_plus(query)}"
+        else:
+            maps_url = "https://www.google.com/maps"
+
+        enriched = dict(record)
+        enriched["display_label"] = display_label
+        enriched["coordinates_label"] = coords_label
+        enriched["maps_url"] = maps_url
+        return enriched
+
+    def _default_record(self) -> dict[str, Any]:
+        has_env = bool(OUTLET_AREA or OUTLET_CITY or (OUTLET_LAT is not None and OUTLET_LNG is not None))
+        base = {
+            "outlet_label": OUTLET_LABEL,
+            "area": OUTLET_AREA,
+            "city": OUTLET_CITY,
+            "state": OUTLET_STATE,
+            "pincode": OUTLET_PINCODE,
+            "full_address": "",
+            "latitude": OUTLET_LAT,
+            "longitude": OUTLET_LNG,
+            "accuracy_m": None,
+            "source": "env" if has_env else "default",
+            "is_custom_pinned": has_env,
+            "updated_at": _utc_now_iso(),
+        }
+        return self._build_computed(base)
+
+    def _save_to_disk(self) -> None:
+        if not self.persist or self.data_file is None:
+            return
+        _write_json_atomic(self.data_file, {"outlet": self.outlet})
+
+    def _load_from_disk(self) -> bool:
+        if self.data_file is None or not self.data_file.is_file():
+            return False
+        try:
+            raw = json.loads(self.data_file.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return False
+        saved = raw.get("outlet")
+        if not isinstance(saved, dict):
+            return False
+        with self._lock:
+            merged = self._default_record()
+            for key in (
+                "outlet_label",
+                "area",
+                "city",
+                "state",
+                "pincode",
+                "full_address",
+                "latitude",
+                "longitude",
+                "accuracy_m",
+                "source",
+                "is_custom_pinned",
+                "updated_at",
+            ):
+                if key in saved:
+                    merged[key] = saved[key]
+            self.outlet.clear()
+            self.outlet.update(self._build_computed(merged))
+        return True
+
+    def reset(self) -> None:
+        with self._lock:
+            self.outlet.clear()
+            self.outlet.update(self._default_record())
+            self._save_to_disk()
+
+    def get_location(self) -> dict[str, Any]:
+        with self._lock:
+            return dict(self.outlet)
+
+    def update_location(self, payload: OutletLocationUpdate) -> dict[str, Any]:
+        with self._lock:
+            # Respect an Admin-pinned official outlet unless this update is also an explicit Admin pin
+            if self.outlet.get("is_custom_pinned") and not payload.is_custom_pinned:
+                return dict(self.outlet)
+
+            updated = {
+                "outlet_label": payload.outlet_label,
+                "area": payload.area,
+                "city": payload.city,
+                "state": payload.state,
+                "pincode": payload.pincode,
+                "full_address": payload.full_address,
+                "latitude": round(float(payload.latitude), 6) if payload.latitude is not None else None,
+                "longitude": round(float(payload.longitude), 6) if payload.longitude is not None else None,
+                "accuracy_m": round(float(payload.accuracy_m), 1) if payload.accuracy_m is not None else None,
+                "source": payload.source or ("custom" if payload.is_custom_pinned else "gps"),
+                "is_custom_pinned": bool(payload.is_custom_pinned),
+                "updated_at": _utc_now_iso(),
+            }
+            self.outlet.clear()
+            self.outlet.update(self._build_computed(updated))
+            self._save_to_disk()
+            return dict(self.outlet)
+
+    def clear_custom_pin(self) -> dict[str, Any]:
+        with self._lock:
+            self.outlet.clear()
+            self.outlet.update(
+                self._build_computed(
+                    {
+                        "outlet_label": "",
+                        "area": "",
+                        "city": "",
+                        "state": "",
+                        "pincode": "",
+                        "full_address": "",
+                        "latitude": None,
+                        "longitude": None,
+                        "accuracy_m": None,
+                        "source": "default",
+                        "is_custom_pinned": False,
+                        "updated_at": _utc_now_iso(),
+                    }
+                )
+            )
+            self._save_to_disk()
+            return dict(self.outlet)
+
+
+outlet_store = OutletLocationStore()
+OUTLET_STORE: dict[str, Any] = outlet_store.outlet

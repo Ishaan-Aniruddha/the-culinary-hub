@@ -20,22 +20,26 @@ from backend.models import (
     OrderCreate,
     OrderItemCreate,
     OrderStatusUpdate,
+    OutletLocationUpdate,
 )
 from backend.store import (
     ADMIN_SESSIONS,
     GUEST_STATE_STORE,
     MENU_STORE,
     ORDER_STORE,
+    OUTLET_STORE,
     PHOTOS_DIR,
     SEED_PHOTO_NAMES,
     AdminAuthStore,
     GuestStateDictionaryStore,
     MenuDictionaryStore,
     OrderDictionaryStore,
+    OutletLocationStore,
     admin_auth_store,
     guest_state_store,
     menu_store,
     order_store,
+    outlet_store,
 )
 
 client = TestClient(app)
@@ -55,21 +59,26 @@ def reset_store(monkeypatch: pytest.MonkeyPatch):
     orig_menu_persist = menu_store.persist
     orig_order_persist = order_store.persist
     orig_guest_persist = guest_state_store.persist
+    orig_outlet_persist = outlet_store.persist
     menu_store.persist = False
     order_store.persist = False
     guest_state_store.persist = False
+    outlet_store.persist = False
     menu_store.reset(seed=True)
     order_store.reset()
     guest_state_store.reset()
+    outlet_store.reset()
     admin_auth_store.reset()
     yield
     menu_store.reset(seed=True)
     order_store.reset()
     guest_state_store.reset()
+    outlet_store.reset()
     admin_auth_store.reset()
     menu_store.persist = orig_menu_persist
     order_store.persist = orig_order_persist
     guest_state_store.persist = orig_guest_persist
+    outlet_store.persist = orig_outlet_persist
 
 
 def test_health_and_dictionary_storage():
@@ -729,3 +738,88 @@ def test_guest_cart_state_api_and_restart_persistence(tmp_path):
     assert restored["table_number"] == "Table 2"
     assert restored["notes"] == "Extra chutney"
     assert restored["order_ids"] == ["ORD-010"]
+
+
+def test_outlet_pinpoint_location_api_lock_and_persistence(tmp_path):
+    # Initial outlet response always returns a valid display_label & Google Maps URL
+    initial = client.get("/outlet")
+    assert initial.status_code == 200
+    assert initial.json()["maps_url"].startswith("https://www.google.com/maps")
+
+    # 1. Auto-detected GPS pinpoint saves exact area, coordinates & pinpoint Google Maps link
+    gps_res = client.put(
+        "/outlet",
+        json={
+            "area": "Sector V, Salt Lake",
+            "city": "Kolkata",
+            "state": "West Bengal",
+            "pincode": "700091",
+            "latitude": 22.574412,
+            "longitude": 88.433915,
+            "accuracy_m": 24.0,
+            "source": "gps",
+            "is_custom_pinned": False,
+        },
+    )
+    assert gps_res.status_code == 200
+    gps_body = gps_res.json()
+    assert gps_body["display_label"] == "Sector V, Salt Lake, Kolkata — 700091"
+    assert gps_body["coordinates_label"] == "22.5744° N, 88.4339° E"
+    assert gps_body["maps_url"] == "https://www.google.com/maps/search/?api=1&query=22.574412,88.433915"
+    assert OUTLET_STORE["display_label"] == gps_body["display_label"]
+
+    # 2. Admin pins an official outlet -> auto-detect probes cannot overwrite a locked custom pin
+    pin_res = client.put(
+        "/outlet",
+        json={
+            "outlet_label": "Park Street Flagship",
+            "area": "Park Street",
+            "city": "Kolkata",
+            "pincode": "700016",
+            "latitude": 22.5535,
+            "longitude": 88.3524,
+            "source": "custom",
+            "is_custom_pinned": True,
+        },
+    )
+    assert pin_res.status_code == 200
+    assert pin_res.json()["is_custom_pinned"] is True
+    assert "Park Street Flagship" in pin_res.json()["display_label"]
+
+    ignored_probe = client.put(
+        "/outlet",
+        json={
+            "area": "Random Other Area",
+            "city": "Mumbai",
+            "source": "network",
+            "is_custom_pinned": False,
+        },
+    )
+    assert ignored_probe.status_code == 200
+    assert "Park Street Flagship" in ignored_probe.json()["display_label"]
+
+    # 3. Clearing custom pin resumes auto-detect mode
+    cleared = client.delete("/outlet/pin")
+    assert cleared.status_code == 200
+    assert cleared.json()["is_custom_pinned"] is False
+
+    # 4. Restart persistence with atomic JSON file
+    outlet_file = tmp_path / "outlet_data.json"
+    o1 = OutletLocationStore(data_file=outlet_file, persist=True)
+    o1.update_location(
+        OutletLocationUpdate(
+            outlet_label="New Town Flagship",
+            area="Action Area I",
+            city="Kolkata",
+            pincode="700156",
+            latitude=22.5804,
+            longitude=88.4596,
+            source="custom",
+            is_custom_pinned=True,
+        )
+    )
+    o2 = OutletLocationStore(data_file=outlet_file, persist=True)
+    reloaded = o2.get_location()
+    assert reloaded["display_label"] == "New Town Flagship, Action Area I, Kolkata — 700156"
+    assert reloaded["maps_url"] == "https://www.google.com/maps/search/?api=1&query=22.580400,88.459600"
+    assert reloaded["is_custom_pinned"] is True

@@ -21,6 +21,7 @@ from backend.store import (
     guest_state_store,
     menu_store,
     order_store,
+    outlet_store,
 )
 from frontend import api_client
 
@@ -39,12 +40,15 @@ def wire_frontend_to_testclient(monkeypatch: pytest.MonkeyPatch):
     orig_menu_persist = menu_store.persist
     orig_order_persist = order_store.persist
     orig_guest_persist = guest_state_store.persist
+    orig_outlet_persist = outlet_store.persist
     menu_store.persist = False
     order_store.persist = False
     guest_state_store.persist = False
+    outlet_store.persist = False
     menu_store.reset(seed=True)
     order_store.reset()
     guest_state_store.reset()
+    outlet_store.reset()
     admin_auth_store.reset()
     api_client.clear_photo_cache()
 
@@ -65,10 +69,12 @@ def wire_frontend_to_testclient(monkeypatch: pytest.MonkeyPatch):
     menu_store.reset(seed=True)
     order_store.reset()
     guest_state_store.reset()
+    outlet_store.reset()
     admin_auth_store.reset()
     menu_store.persist = orig_menu_persist
     order_store.persist = orig_order_persist
     guest_state_store.persist = orig_guest_persist
+    outlet_store.persist = orig_outlet_persist
 
 
 def _all_markdown_text(at: AppTest) -> str:
@@ -125,6 +131,11 @@ def test_guest_default_view_menu_card_and_top_right_admin_button():
     assert "rgba(246, 241, 234, 0.50)" in md_after
     _find_button_by_key(at, "guest_nav_menu").click().run()
     assert not at.exception
+
+    # Outlet Location Pin directly below "The Culinary Hub" with pinpoint Google Maps link
+    assert 'class="hero-location-pin"' in md
+    assert "https://www.google.com/maps" in md
+    assert _find_button_by_key(at, "top_right_pinpoint_btn").label == "Pinpoint"
 
     # Guest interface shows top-right Admin button, Menu Card & Orders, and NO Admin CRUD buttons
     all_labels = [b.label for b in at.button]

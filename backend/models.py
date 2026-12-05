@@ -387,3 +387,34 @@ class GuestStateResponse(GuestStatePayload):
     updated_at: str
 
 
+class OutletLocationUpdate(BaseModel):
+    """Exact outlet pinpoint location payload (live GPS pinpoint or Admin-pinned outlet)."""
+
+    outlet_label: str = Field(default="", max_length=120)
+    area: str = Field(default="", max_length=200)
+    city: str = Field(default="", max_length=100)
+    state: str = Field(default="", max_length=100)
+    pincode: str = Field(default="", max_length=24)
+    full_address: str = Field(default="", max_length=360)
+    latitude: Optional[float] = Field(default=None, ge=-90.0, le=90.0)
+    longitude: Optional[float] = Field(default=None, ge=-180.0, le=180.0)
+    accuracy_m: Optional[float] = Field(default=None, ge=0.0, le=100000.0)
+    source: str = Field(default="default", max_length=30)
+    is_custom_pinned: bool = Field(default=False)
+
+    @field_validator("outlet_label", "area", "city", "state", "pincode", "full_address", "source")
+    @classmethod
+    def clean_location_fields(cls, value: str) -> str:
+        return _clean_text(value)
+
+
+class OutletLocationResponse(OutletLocationUpdate):
+    """Resolved outlet pinpoint location returned to Guest & Admin views."""
+
+    display_label: str
+    coordinates_label: str
+    maps_url: str
+    updated_at: str
+
+
+

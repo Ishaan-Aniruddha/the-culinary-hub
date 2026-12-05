@@ -245,6 +245,18 @@ def clear_guest_state(session_id: str = "default") -> dict[str, Any]:
     return _request("DELETE", f"/guest-state/{session_id}")
 
 
+def fetch_outlet_location() -> dict[str, Any]:
+    return _request("GET", "/outlet")
+
+
+def save_outlet_location(payload: dict[str, Any]) -> dict[str, Any]:
+    return _request("PUT", "/outlet", json=payload)
+
+
+def clear_outlet_pin() -> dict[str, Any]:
+    return _request("DELETE", "/outlet/pin")
+
+
 def encode_uploaded_file(uploaded_file: Any) -> tuple[Optional[str], Optional[str]]:
     """Convert a Streamlit UploadedFile into (base64_str, mime_type)."""
     if uploaded_file is None:

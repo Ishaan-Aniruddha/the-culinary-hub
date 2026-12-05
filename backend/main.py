@@ -22,6 +22,8 @@ from backend.models import (
     OrderCreate,
     OrderResponse,
     OrderStatusUpdate,
+    OutletLocationResponse,
+    OutletLocationUpdate,
 )
 from backend.store import (
     TableBookingConflictError,
@@ -29,6 +31,7 @@ from backend.store import (
     guest_state_store,
     menu_store,
     order_store,
+    outlet_store,
 )
 
 app = FastAPI(
@@ -376,3 +379,21 @@ def clear_guest_state(session_id: str) -> dict[str, str]:
     """Clear a guest's persisted Cart and session state."""
     guest_state_store.clear_state(session_id)
     return {"message": "Guest state cleared successfully.", "session_id": session_id}
+
+
+@app.get("/outlet", response_model=OutletLocationResponse, tags=["Outlet Location"])
+def get_outlet_location() -> OutletLocationResponse:
+    """Fetch the active pinpoint outlet location shown beneath the restaurant name."""
+    return OutletLocationResponse(**outlet_store.get_location())
+
+
+@app.put("/outlet", response_model=OutletLocationResponse, tags=["Outlet Location"])
+def update_outlet_location(payload: OutletLocationUpdate) -> OutletLocationResponse:
+    """Save a detected pinpoint GPS area or an Admin-pinned official outlet location."""
+    return OutletLocationResponse(**outlet_store.update_location(payload))
+
+
+@app.delete("/outlet/pin", response_model=OutletLocationResponse, tags=["Outlet Location"])
+def clear_outlet_pin() -> OutletLocationResponse:
+    """Reset any custom Admin outlet pin so live pinpoint GPS auto-detection resumes."""
+    return OutletLocationResponse(**outlet_store.clear_custom_pin())

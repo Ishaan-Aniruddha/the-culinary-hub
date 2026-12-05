@@ -275,6 +275,102 @@ RESPONSIVE_CSS = """
         margin: 0.25rem 0 0 0;
     }
 
+    /* Outlet Exact Pinpoint Location Pill directly below Restaurant Name */
+    .hero-location-row {
+        margin-top: 0.36rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .hero-location-pin {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.38rem;
+        padding: 0.24rem 0.68rem 0.24rem 0.52rem;
+        border-radius: 999px;
+        background: rgba(255, 247, 237, 0.14);
+        border: 1px solid rgba(253, 230, 138, 0.36);
+        color: #fffbeb !important;
+        text-decoration: none !important;
+        font-size: 0.78rem;
+        font-weight: 500;
+        line-height: 1.3;
+        max-width: 100%;
+        transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .hero-location-pin:hover {
+        background: rgba(255, 247, 237, 0.24);
+        border-color: rgba(253, 230, 138, 0.68);
+        transform: translateY(-1px);
+    }
+
+    .hero-loc-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #fbbf24;
+        box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.24);
+        flex-shrink: 0;
+    }
+
+    .hero-loc-dot-live {
+        background: #4ade80;
+        box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28);
+        animation: tchLocPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes tchLocPulse {
+        0%, 100% {
+            box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.26);
+        }
+        50% {
+            box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.45);
+        }
+    }
+
+    .hero-loc-icon {
+        display: inline-flex;
+        align-items: center;
+        color: #fde68a;
+        flex-shrink: 0;
+    }
+
+    .hero-loc-text {
+        color: #fffbeb;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+    }
+
+    .hero-loc-meta {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #fde68a;
+        background: rgba(24, 13, 8, 0.34);
+        border: 1px solid rgba(253, 230, 138, 0.28);
+        border-radius: 999px;
+        padding: 0.06rem 0.44rem;
+        white-space: nowrap;
+    }
+
+    .hero-loc-ext {
+        display: inline-flex;
+        align-items: center;
+        opacity: 0.85;
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+        .hero-location-pin {
+            font-size: 0.74rem;
+            padding: 0.24rem 0.56rem 0.24rem 0.46rem;
+            border-radius: 12px;
+        }
+    }
+
     .menu-hero-stat {
         background: rgba(255, 255, 255, 0.14);
         border: 1px solid rgba(255, 255, 255, 0.28);

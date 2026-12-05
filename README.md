@@ -6,6 +6,7 @@ An enterprise-structured, responsive Python restaurant web application for **The
 
 1. **Guest Interface (Default at `http://localhost:8501`)**:
    - **Multi-Food Photo Collage Landing Screen & Native 50% Food Backdrop**: On landing load, a 12-photo collage loading screen frames **"The Culinary Hub"** inside a temporary `st.empty()` slot and **deletes itself completely from the DOM** once loaded so clicks are never blocked. Behind the Menu Card sits a native **50%-transparency food photo backdrop** served from `/app/static/food_backdrop.jpg` (zero `z-index` hacks), with all 101 dish thumbnails served via Streamlit static serving (`enableStaticServing = true`, **38× lighter reruns** — 179 KB vs. 6.53 MB).
+   - **Live Pinpoint Outlet Location Pin (Below Restaurant Name)**: Directly below **The Culinary Hub** sits an interactive SVG Location Pin pill (`frontend/location_widget.py`) powered by high-accuracy browser GPS (`navigator.geolocation`) + OpenStreetMap Nominatim / BigDataCloud reverse geocoding (with graceful network fallback and `.env` / Admin custom pin override via `GET/PUT /outlet` and `DELETE /outlet/pin`). Clicking the pin opens the **exact pinpoint marker on Google Maps**, so guests always know which outlet area they are dining at.
    - **Ordered Menu Card (101 Dishes — At Least 10 Per Section)**: `1. Starters` (10) → `2. Main Course` (29) → `3. Beverages` (10) → `4. Salads` (10) → `5. Appetisers` (11) → `6. Desserts` (11) → `7. Combos` (10) → `8. Liquors` (10), grouped under **`a. Veg`** and **`b. Non-Veg`**, with **Cuisine Type** and **Price (₹)** aligned on the right and crisp inline **SVG icons** (zero Unicode emojis).
    - **Multi-Criteria Filtering & Curated Highlight Badges**: Search, Veg/Non-Veg toggle, 1-click multi-select **`Best Seller`** (10 dishes) / **`Must Try`** (10 dishes) / **`Chef's Special`** (10 dishes) filter pills with pure SVG badges on the Menu Card, Category, Main Ingredients, Cuisine (`Indian`, `Indo-Chinese`, `Italian`, `Thai`, `Chinese`, `Japanese`, `Bengali`, `Bihari`, `Mexican`, `Continental`), Price Range, Available Only, and Sorting.
    - **Orders Divided into `Cart`, `Ordered`, and `Cancelled`**:
@@ -49,7 +50,8 @@ Team_Project/
 │   └── photos/                              # 101 visually verified starter food photos + uploaded dish photos
 ├── frontend/
 │   ├── api_client.py                        # .env-aware HTTP client talking to FastAPI + smart _PHOTO_CACHE
-│   ├── icons.py                             # Pure inline SVG icon library (Veg/Non-Veg, Categories, Highlight badges)
+│   ├── icons.py                             # Pure inline SVG icon library (Veg/Non-Veg, Categories, Highlight badges, Location Pin)
+│   ├── location_widget.py                   # Live GPS pinpoint detector (st.components.v2) & hero Location Pin badge
 │   ├── styles.py                            # Responsive CSS, native 50% backdrop, Cart thumbnails & Grayscale states
 │   ├── visual_assets.py                     # Static-served 12-photo landing collage & 50% food backdrop generator
 │   ├── menu_components.py                   # Shared Menu Card ordering (1–8, a/b), Highlight pills & order receipts
@@ -57,7 +59,7 @@ Team_Project/
 │   ├── admin_app.py                         # Admin interface (CRUD, Highlight badges, Availability Toggle, Orders)
 │   └── app.py                               # Single-host router (Guest + Top-Right Admin Login + self-deleting splash)
 └── tests/
-    ├── test_api.py                          # 11 secret-free automated API, .env/TTL auth & restart-persistence tests
+    ├── test_api.py                          # 12 secret-free automated API, .env/TTL auth, outlet pin & restart-persistence tests
     └── test_ui.py                           # 5 secret-free end-to-end Streamlit AppTest UI tests
 ```
 
@@ -65,7 +67,7 @@ Team_Project/
 
 | Member | Name | Owned Modules & Scope |
 | :---: | :--- | :--- |
-| **Member 1** | **Aniruddha** | Data Models, 101-Dish Catalog & Persistent Dictionary Storage (`backend/models.py`, `seed_catalog.py`, `store.py`) |
+| **Member 1** | **Aniruddha** | Data Models, 101-Dish Catalog, Persistent Storage & Live Pinpoint Outlet Location Pin (`backend/models.py`, `seed_catalog.py`, `store.py`, `frontend/location_widget.py`, `/outlet`) |
 | **Member 2** | **Shreya** | 22-Endpoint FastAPI REST API, `.env` Config & Expiring Admin Auth (`backend/main.py`, `config.py`, `api_client.py`) |
 | **Member 3** | **Moupiya** | UI/UX Design, Responsive CSS, Static Visual Assets, SVGs & Menu Card Engine (`styles.py`, `visual_assets.py`, `icons.py`, `menu_components.py`) |
 | **Member 4** | **Pawani** | Single-Host Router, Guest Interface, Persistent Cart + Photos & Real-Time Ordering (`app.py`, `guest_app.py`) |
@@ -110,6 +112,6 @@ Team_Project/
 ## Running Tests
 
 ```powershell
-# Run all 16 secret-free automated API & UI tests
+# Run all 17 secret-free automated API & UI tests
 .venv\Scripts\python.exe -m pytest -v
 ```

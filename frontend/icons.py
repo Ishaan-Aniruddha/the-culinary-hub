@@ -307,3 +307,29 @@ def svg_highlight_icon(label: str, size: int = 12) -> str:
         "</svg>"
     )
 
+
+def svg_location_pin(size: int = 15, color: str = "#fde68a") -> str:
+    """Crisp pinpoint map marker SVG for the outlet location badge."""
+    return (
+        f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+        f'stroke="{color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" '
+        f'aria-hidden="true">'
+        '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>'
+        '<circle cx="12" cy="10" r="2.8" fill="currentColor" stroke="none"/>'
+        "</svg>"
+    )
+
+
+def svg_external_link(size: int = 12, color: str = "#fde68a") -> str:
+    """Subtle external map-link arrow SVG."""
+    return (
+        f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+        f'stroke="{color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" '
+        f'aria-hidden="true">'
+        '<path d="M15 3h6v6"/>'
+        '<path d="M10 14 21 3"/>'
+        '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
+        "</svg>"
+    )
+
+

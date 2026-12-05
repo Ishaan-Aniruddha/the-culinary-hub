@@ -39,6 +39,16 @@ def _get_list(name: str, default: list[str]) -> list[str]:
     return items or list(default)
 
 
+def _get_float(name: str) -> float | None:
+    raw = os.getenv(name, "").strip()
+    if not raw:
+        return None
+    try:
+        return float(raw)
+    except ValueError:
+        return None
+
+
 APP_ENV: str = os.getenv("APP_ENV", "development").strip() or "development"
 API_HOST: str = os.getenv("API_HOST", "127.0.0.1").strip() or "127.0.0.1"
 API_PORT: int = _get_int("API_PORT", 8000)
@@ -49,6 +59,15 @@ MENU_API_URL: str = (
 )
 CORS_ALLOW_ORIGINS: list[str] = _get_list("CORS_ALLOW_ORIGINS", ["*"])
 ADMIN_TOKEN_TTL_SECONDS: int = max(300, _get_int("ADMIN_TOKEN_TTL_HOURS", 12) * 3600)
+
+# Optional static outlet location override (leave blank for automatic live pinpoint detection)
+OUTLET_LABEL: str = os.getenv("OUTLET_LABEL", "").strip()
+OUTLET_AREA: str = os.getenv("OUTLET_AREA", "").strip()
+OUTLET_CITY: str = os.getenv("OUTLET_CITY", "").strip()
+OUTLET_STATE: str = os.getenv("OUTLET_STATE", "").strip()
+OUTLET_PINCODE: str = os.getenv("OUTLET_PINCODE", "").strip()
+OUTLET_LAT: float | None = _get_float("OUTLET_LAT")
+OUTLET_LNG: float | None = _get_float("OUTLET_LNG")
 
 
 def load_env_admin_accounts(env_file: Path | None = None) -> list[dict[str, str]]:

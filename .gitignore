@@ -20,6 +20,7 @@ docs/
 # Generated runtime artifacts & OS clutter
 static/
 backend/data/*.tmp
+backend/data/outlet_data.json
 .DS_Store
 Thumbs.db
 *.log
