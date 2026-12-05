@@ -26,6 +26,8 @@ ALLOWED_MIME_PREFIXES = {"image/png", "image/jpeg", "image/webp"}
 CATEGORY_ORDER = [
     "Starters",
     "Main Course",
+    "Breads",
+    "Rices",
     "Beverages",
     "Salads",
     "Appetisers",

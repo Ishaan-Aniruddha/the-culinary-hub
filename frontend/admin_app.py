@@ -758,77 +758,125 @@ def _render_orders_live_section() -> None:
 
         for order in visible_orders:
             oid = order["id"]
+            is_completed = order.get("status") == "Completed"
             with st.container(border=True):
                 st.markdown(build_order_header_html(order), unsafe_allow_html=True)
 
-                # Individual per-item status control on every line item
-                for item in order.get("items", []):
-                    iid = item["item_id"]
-                    item_status = item.get("status", "Pending")
-                    row_col, stat_col, save_col = st.columns([2.9, 1.35, 0.85], gap="small")
-                    with row_col:
+                if is_completed:
+                    # Closed order: guests have left & table is free -> read-only items & ONLY Delete
+                    for item in order.get("items", []):
                         st.markdown(build_order_item_row_html(item), unsafe_allow_html=True)
-                    with stat_col:
-                        cur_idx = (
-                            ORDER_STATUSES.index(item_status)
-                            if item_status in ORDER_STATUSES
-                            else 0
-                        )
-                        chosen_item_status = st.selectbox(
-                            "Item Status",
-                            options=ORDER_STATUSES,
-                            index=cur_idx,
-                            key=f"admin_item_status_{oid}_{iid}",
-                            label_visibility="collapsed",
-                        )
-                    with save_col:
+
+                    st.markdown(build_order_total_html(order), unsafe_allow_html=True)
+                    table_esc = html.escape(str(order.get("table_number", "")))
+                    st.markdown(
+                        f'<div class="order-closed-note">'
+                        f"Order Completed &mdash; Guests have left &amp; Table {table_esc} is now free. "
+                        f"Cancel is disabled; only Delete is available."
+                        f"</div>",
+                        unsafe_allow_html=True,
+                    )
+                    st.divider()
+                    _, d_col = st.columns([4.15, 0.95], gap="small")
+                    with d_col:
                         if st.button(
-                            "Save",
-                            key=f"admin_item_save_{oid}_{iid}",
-                            type="primary",
-                            icon=":material/check:",
+                            "Delete",
+                            key=f"admin_ord_del_{oid}",
+                            icon=":material/delete:",
                             width="stretch",
                         ):
                             try:
-                                update_order_item_status(oid, iid, chosen_item_status)
+                                delete_order(oid)
+                                st.session_state["admin_flash"] = f"Deleted completed order {oid}."
+                                st.rerun()
+                            except MenuAPIError as exc:
+                                st.error(str(exc))
+                else:
+                    # Active order (Pending, Preparing, Ready, Served): per-item status + Complete / Cancel / Delete
+                    for item in order.get("items", []):
+                        iid = item["item_id"]
+                        item_status = item.get("status", "Pending")
+                        row_col, stat_col, save_col = st.columns([2.9, 1.35, 0.85], gap="small")
+                        with row_col:
+                            st.markdown(build_order_item_row_html(item), unsafe_allow_html=True)
+                        with stat_col:
+                            cur_idx = (
+                                ORDER_STATUSES.index(item_status)
+                                if item_status in ORDER_STATUSES
+                                else 0
+                            )
+                            chosen_item_status = st.selectbox(
+                                "Item Status",
+                                options=ORDER_STATUSES,
+                                index=cur_idx,
+                                key=f"admin_item_status_{oid}_{iid}",
+                                label_visibility="collapsed",
+                            )
+                        with save_col:
+                            if st.button(
+                                "Save",
+                                key=f"admin_item_save_{oid}_{iid}",
+                                type="primary",
+                                icon=":material/check:",
+                                width="stretch",
+                            ):
+                                try:
+                                    update_order_item_status(oid, iid, chosen_item_status)
+                                    st.session_state["admin_flash"] = (
+                                        f"Updated '{item['name']}' in {oid} to {chosen_item_status}."
+                                    )
+                                    st.rerun()
+                                except MenuAPIError as exc:
+                                    st.error(str(exc))
+
+                    st.markdown(build_order_total_html(order), unsafe_allow_html=True)
+                    st.divider()
+                    _, comp_col, c_col, d_col = st.columns([1.8, 1.35, 1.1, 0.9], gap="small")
+                    with comp_col:
+                        if st.button(
+                            "Mark Completed",
+                            key=f"admin_ord_complete_{oid}",
+                            type="primary",
+                            icon=":material/task_alt:",
+                            help="Guests have paid & left — closes order and frees the table",
+                            width="stretch",
+                        ):
+                            try:
+                                update_order_status(oid, "Completed")
                                 st.session_state["admin_flash"] = (
-                                    f"Updated '{item['name']}' in {oid} to {chosen_item_status}."
+                                    f"Order {oid} marked Completed and Table {order['table_number']} is now free."
                                 )
                                 st.rerun()
                             except MenuAPIError as exc:
                                 st.error(str(exc))
-
-                st.markdown(build_order_total_html(order), unsafe_allow_html=True)
-                st.divider()
-                _, c_col, d_col = st.columns([3.0, 1.15, 0.95], gap="small")
-                with c_col:
-                    if st.button(
-                        "Cancel Order",
-                        key=f"admin_ord_cancel_{oid}",
-                        icon=":material/cancel:",
-                        width="stretch",
-                    ):
-                        try:
-                            update_order_status(oid, "Cancelled")
-                            st.session_state["admin_flash"] = (
-                                f"Order {oid} moved to Cancelled and Table {order['table_number']} freed."
-                            )
-                            st.rerun()
-                        except MenuAPIError as exc:
-                            st.error(str(exc))
-                with d_col:
-                    if st.button(
-                        "Delete",
-                        key=f"admin_ord_del_{oid}",
-                        icon=":material/delete:",
-                        width="stretch",
-                    ):
-                        try:
-                            delete_order(oid)
-                            st.session_state["admin_flash"] = f"Deleted order {oid}."
-                            st.rerun()
-                        except MenuAPIError as exc:
-                            st.error(str(exc))
+                    with c_col:
+                        if st.button(
+                            "Cancel Order",
+                            key=f"admin_ord_cancel_{oid}",
+                            icon=":material/cancel:",
+                            width="stretch",
+                        ):
+                            try:
+                                update_order_status(oid, "Cancelled")
+                                st.session_state["admin_flash"] = (
+                                    f"Order {oid} moved to Cancelled and Table {order['table_number']} freed."
+                                )
+                                st.rerun()
+                            except MenuAPIError as exc:
+                                st.error(str(exc))
+                    with d_col:
+                        if st.button(
+                            "Delete",
+                            key=f"admin_ord_del_{oid}",
+                            icon=":material/delete:",
+                            width="stretch",
+                        ):
+                            try:
+                                delete_order(oid)
+                                st.session_state["admin_flash"] = f"Deleted order {oid}."
+                                st.rerun()
+                            except MenuAPIError as exc:
+                                st.error(str(exc))
     else:
         st.markdown(
             f'<h3 class="section-heading">{svg_cancel_circle(20)}<span>Cancelled Orders</span></h3>',

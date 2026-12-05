@@ -109,7 +109,7 @@ def test_guest_default_view_menu_card_and_top_right_admin_button():
     md = _all_markdown_text(at)
     assert "The Culinary Hub" in md
     assert "MENU CARD" in md
-    assert "101 Dishes Available" in md
+    assert "114 Dishes Available" in md
     assert "<svg " in md
     assert "data:image/jpeg;base64," in md
     assert "Interactive Menu Card for Desktop, Laptop" not in md
@@ -152,10 +152,12 @@ def test_guest_default_view_menu_card_and_top_right_admin_button():
         assert emoji not in md
         assert emoji not in labels_joined
 
-    # Ordered Menu Card sections: 1. Starters -> ... -> 8. Liquors
-    positions = [md.index(f'<span class="mc-category-num">{idx}.</span>') for idx in range(1, 9)]
+    # Ordered Menu Card sections: 1. Starters -> 2. Main Course -> 3. Breads -> 4. Rices -> ... -> 10. Liquors
+    positions = [md.index(f'<span class="mc-category-num">{idx}.</span>') for idx in range(1, 11)]
     assert positions == sorted(positions)
     pos_starters, pos_main = positions[0], positions[1]
+    assert ">Breads</h3>" in md
+    assert ">Rices</h3>" in md
     assert ">Appetisers</h3>" in md
 
     for cuisine_name in ("Indo-Chinese", "Thai", "Chinese", "Japanese", "Italian", "Bengali", "Bihari", "Mexican"):
@@ -187,7 +189,7 @@ def test_guest_default_view_menu_card_and_top_right_admin_button():
 
     _find_button_by_key(at, "guest_filter_clear_btn").click().run()
     assert not at.exception
-    assert "Showing <strong>101</strong> dishes" in _all_markdown_text(at)
+    assert "Showing <strong>114</strong> dishes" in _all_markdown_text(at)
 
 
 def test_guest_orders_divided_cart_ordered_and_cancelled():
@@ -215,7 +217,7 @@ def test_guest_orders_divided_cart_ordered_and_cancelled():
     # Clear filters, add Mint Cucumber Cooler too, and verify cart persists
     _find_button_by_key(at, "guest_filter_clear_btn").click().run()
     assert not at.exception
-    assert "Showing <strong>101</strong> dishes" in _all_markdown_text(at)
+    assert "Showing <strong>114</strong> dishes" in _all_markdown_text(at)
     _find_button_by_key(at, f"guest_add_{cooler_id}").click().run()
     assert not at.exception
 
@@ -276,11 +278,11 @@ def test_guest_orders_divided_cart_ordered_and_cancelled():
     assert len(ORDER_STORE[order_id]["items"]) == 1
     assert ORDER_STORE[order_id]["items"][0]["item_id"] == paneer_iid
 
-    # Admin completes Paneer Tikka -> Guest adds MORE items to the Completed order inline
+    # Admin marks Paneer Tikka as Served -> Guest can STILL add MORE items inline while dining!
     assert (
         api_test_client.patch(
             f"/orders/{order_id}/items/{paneer_iid}/status",
-            json={"status": "Completed"},
+            json={"status": "Served"},
         ).status_code
         == 200
     )
@@ -289,10 +291,10 @@ def test_guest_orders_divided_cart_ordered_and_cancelled():
     _find_button_by_key(at, f"guest_quick_add_submit_{order_id}").click().run()
     assert not at.exception
     assert len(ORDER_STORE[order_id]["items"]) == 2
-    assert ORDER_STORE[order_id]["items"][0]["status"] == "Completed"
+    assert ORDER_STORE[order_id]["items"][0]["status"] == "Served"
     assert ORDER_STORE[order_id]["items"][1]["status"] == "Pending"
 
-    # Also test Guest browsing Menu Card to append another item to the same existing order
+    # Guest can also browse Menu Card to append another item while order is still active
     _find_button_by_key(at, f"guest_browse_append_{order_id}").click().run()
     assert not at.exception
     assert f"Adding more items to existing Order <strong>{order_id}</strong>" in _all_markdown_text(at)
@@ -301,6 +303,14 @@ def test_guest_orders_divided_cart_ordered_and_cancelled():
     _find_button_by_key(at, "append_order_submit").click().run()
     assert not at.exception
     assert len(ORDER_STORE[order_id]["items"]) == 3
+
+    # Once Admin marks the order Completed (guests left) -> Add More buttons disappear & table is freed
+    assert api_test_client.patch(f"/orders/{order_id}/status", json={"status": "Completed"}).status_code == 200
+    at.run()
+    assert not at.exception
+    assert not _has_button_key(at, f"guest_quick_add_submit_{order_id}")
+    assert not _has_button_key(at, f"guest_browse_append_{order_id}")
+    assert "Order Completed" in _all_markdown_text(at)
 
 
 def test_admin_availability_toggle_makes_guest_item_gray_and_unclickable():
@@ -433,11 +443,11 @@ def test_top_right_admin_login_crud_orders_ordered_cancelled_and_logout():
     assert order_id in _all_markdown_text(at)
 
     first_item_id = ORDER_STORE[order_id]["items"][0]["item_id"]
-    at.selectbox[0].select("Preparing")
+    at.selectbox[0].select("Served")
     _find_button_by_key(at, f"admin_item_save_{order_id}_{first_item_id}").click().run()
     assert not at.exception
-    assert ORDER_STORE[order_id]["items"][0]["status"] == "Preparing"
-    assert ORDER_STORE[order_id]["status"] == "Preparing"
+    assert ORDER_STORE[order_id]["items"][0]["status"] == "Served"
+    assert ORDER_STORE[order_id]["status"] == "Served"
 
     _find_button_by_key(at, f"admin_ord_cancel_{order_id}").click().run()
     assert not at.exception
@@ -446,6 +456,32 @@ def test_top_right_admin_login_crud_orders_ordered_cancelled_and_logout():
     _find_button_by_key(at, "admin_tab_cancelled").click().run()
     assert not at.exception
     assert order_id in _all_markdown_text(at)
+
+    # 4b. Place a second order -> Admin marks it Completed -> Cancel button disappears & ONLY Delete stays
+    order2_res = api_test_client.post(
+        "/orders",
+        json={
+            "guest_name": "Priya Sen",
+            "table_number": "Table 9",
+            "items": [{"dish_id": paneer_id, "quantity": 1}],
+        },
+    )
+    assert order2_res.status_code == 201
+    order2_id = order2_res.json()["id"]
+
+    _find_button_by_key(at, "admin_tab_ordered").click().run()
+    assert not at.exception
+    _find_button_by_key(at, f"admin_ord_complete_{order2_id}").click().run()
+    assert not at.exception
+    assert ORDER_STORE[order2_id]["status"] == "Completed"
+    assert not _has_button_key(at, f"admin_ord_cancel_{order2_id}")
+    assert not _has_button_key(at, f"admin_ord_complete_{order2_id}")
+    assert _has_button_key(at, f"admin_ord_del_{order2_id}")
+    assert "only Delete is available" in _all_markdown_text(at)
+
+    _find_button_by_key(at, f"admin_ord_del_{order2_id}").click().run()
+    assert not at.exception
+    assert order2_id not in ORDER_STORE
 
     # 5. Logout returns to Guest view and revokes session
     _find_button_by_key(at, "top_right_logout_btn").click().run()

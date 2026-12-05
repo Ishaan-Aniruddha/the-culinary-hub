@@ -1,5 +1,5 @@
 {
-  "counter": 101,
+  "counter": 114,
   "dishes": {
     "dish_001": {
       "id": "dish_001",
@@ -15,14 +15,14 @@
       "cuisine": "Indian",
       "spice_level": "Medium",
       "serving_info": "6 pieces",
+      "highlights": [
+        "Must Try"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "paneer_tikka.jpg",
-      "created_at": "2026-12-04T11:33:33+00:00",
-      "updated_at": "2026-12-04T16:41:31+00:00",
-      "highlights": [
-        "Must Try"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_002": {
       "id": "dish_002",
@@ -37,12 +37,12 @@
       "cuisine": "Indian",
       "spice_level": "Spicy",
       "serving_info": "8 wings",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "tandoori_chicken_wings.jpg",
-      "created_at": "2026-12-04T11:33:33+00:00",
-      "updated_at": "2026-12-04T11:33:33+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_003": {
       "id": "dish_003",
@@ -57,20 +57,20 @@
       "cuisine": "Indian",
       "spice_level": "Medium",
       "serving_info": "Serves 2",
+      "highlights": [
+        "Chef's Special"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "mutton_rogan_josh.jpg",
-      "created_at": "2026-12-04T11:33:33+00:00",
-      "updated_at": "2026-12-04T11:33:33+00:00",
-      "highlights": [
-        "Chef's Special"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_004": {
       "id": "dish_004",
       "name": "Truffle Mushroom Alfredo Pasta",
       "price": 380.0,
-      "description": "Al dente fettuccine tossed with sautéed button and cremini mushrooms in silky parmesan cream sauce.",
+      "description": "Al dente fettuccine tossed with sauteed button and cremini mushrooms in silky parmesan cream sauce.",
       "dietary_type": "Veg",
       "category": "Main Course",
       "ingredients": [
@@ -81,12 +81,12 @@
       "cuisine": "Italian",
       "spice_level": "Mild",
       "serving_info": "Regular bowl",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "mushroom_alfredo_pasta.jpg",
-      "created_at": "2026-12-04T11:33:33+00:00",
-      "updated_at": "2026-12-04T11:33:33+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_005": {
       "id": "dish_005",
@@ -102,12 +102,12 @@
       "cuisine": "Continental",
       "spice_level": "Medium",
       "serving_info": "2 eggs + sourdough",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "egg_shakshuka.jpg",
-      "created_at": "2026-12-04T11:33:33+00:00",
-      "updated_at": "2026-12-04T11:33:33+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_006": {
       "id": "dish_006",
@@ -123,14 +123,14 @@
       "cuisine": "Italian",
       "spice_level": "None",
       "serving_info": "Large bowl",
+      "highlights": [
+        "Must Try"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "greens_burrata_salad.jpg",
-      "created_at": "2026-12-04T11:33:33+00:00",
-      "updated_at": "2026-12-04T11:33:33+00:00",
-      "highlights": [
-        "Must Try"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_007": {
       "id": "dish_007",
@@ -146,12 +146,12 @@
       "cuisine": "Italian",
       "spice_level": "None",
       "serving_info": "1 slice",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "classic_tiramisu.jpg",
-      "created_at": "2026-12-04T11:33:33+00:00",
-      "updated_at": "2026-12-04T11:33:33+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_008": {
       "id": "dish_008",
@@ -167,12 +167,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "350 ml",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "mint_cucumber_cooler.jpg",
-      "created_at": "2026-12-04T11:33:33+00:00",
-      "updated_at": "2026-12-04T11:33:33+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_009": {
       "id": "dish_009",
@@ -189,14 +189,14 @@
       "cuisine": "Indian",
       "spice_level": "Medium",
       "serving_info": "Serves 2",
+      "highlights": [
+        "Chef's Special"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "royal_indian_feast_combo.jpg",
-      "created_at": "2026-12-04T11:33:33+00:00",
-      "updated_at": "2026-12-04T11:33:33+00:00",
-      "highlights": [
-        "Chef's Special"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_010": {
       "id": "dish_010",
@@ -211,12 +211,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "60 ml pour",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "smoked_old_fashioned.jpg",
-      "created_at": "2026-12-04T11:33:33+00:00",
-      "updated_at": "2026-12-04T11:33:33+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_011": {
       "id": "dish_011",
@@ -232,12 +232,12 @@
       "cuisine": "Thai",
       "spice_level": "Medium",
       "serving_info": "Serves 2",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "thai_green_curry.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_012": {
       "id": "dish_012",
@@ -253,12 +253,12 @@
       "cuisine": "Chinese",
       "spice_level": "Mild",
       "serving_info": "4 rolls",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "chinese_spring_rolls.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_013": {
       "id": "dish_013",
@@ -275,14 +275,14 @@
       "cuisine": "Chinese",
       "spice_level": "Medium",
       "serving_info": "Large bowl",
+      "highlights": [
+        "Must Try"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "hakka_noodles.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": [
-        "Must Try"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_014": {
       "id": "dish_014",
@@ -297,14 +297,14 @@
       "cuisine": "Japanese",
       "spice_level": "Mild",
       "serving_info": "8 pieces",
+      "highlights": [
+        "Must Try"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "japanese_sushi.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": [
-        "Must Try"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_015": {
       "id": "dish_015",
@@ -321,14 +321,14 @@
       "cuisine": "Japanese",
       "spice_level": "Medium",
       "serving_info": "Regular bowl",
+      "highlights": [
+        "Best Seller"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "japanese_veg_ramen.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": [
-        "Best Seller"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_016": {
       "id": "dish_016",
@@ -344,14 +344,14 @@
       "cuisine": "Italian",
       "spice_level": "None",
       "serving_info": "10-inch pizza",
+      "highlights": [
+        "Best Seller"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "italian_margherita.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": [
-        "Best Seller"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_017": {
       "id": "dish_017",
@@ -367,12 +367,12 @@
       "cuisine": "Italian",
       "spice_level": "None",
       "serving_info": "6 pieces",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "italian_bruschetta.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_018": {
       "id": "dish_018",
@@ -387,14 +387,14 @@
       "cuisine": "Bengali",
       "spice_level": "Medium",
       "serving_info": "2 fish steaks",
+      "highlights": [
+        "Chef's Special"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "bengali_shorshe_ilish.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": [
-        "Chef's Special"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_019": {
       "id": "dish_019",
@@ -409,12 +409,12 @@
       "cuisine": "Bengali",
       "spice_level": "Mild",
       "serving_info": "6 fritters",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "bengali_beguni.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_020": {
       "id": "dish_020",
@@ -431,12 +431,12 @@
       "cuisine": "Bihari",
       "spice_level": "Medium",
       "serving_info": "3 litti + chokha",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "bihari_litti_chokha.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_021": {
       "id": "dish_021",
@@ -444,21 +444,22 @@
       "price": 550.0,
       "description": "Slow-cooked Bihari earthen-pot spiced mutton layered with fragrant basmati rice, caramelized onions, whole garlic pods, and fresh coriander.",
       "dietary_type": "Non-Veg",
-      "category": "Main Course",
+      "category": "Rices",
       "ingredients": [
-        "Mutton"
+        "Mutton",
+        "Pasta / Grain"
       ],
       "cuisine": "Bihari",
       "spice_level": "Spicy",
       "serving_info": "Serves 2",
+      "highlights": [
+        "Must Try"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "bihari_champaran_mutton.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": [
-        "Must Try"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_022": {
       "id": "dish_022",
@@ -474,12 +475,12 @@
       "cuisine": "Mexican",
       "spice_level": "Mild",
       "serving_info": "Sharing platter",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "mexican_nachos.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_023": {
       "id": "dish_023",
@@ -495,12 +496,12 @@
       "cuisine": "Mexican",
       "spice_level": "Medium",
       "serving_info": "3 tacos",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "mexican_chicken_tacos.jpg",
-      "created_at": "2026-12-04T11:45:22+00:00",
-      "updated_at": "2026-12-04T11:45:22+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_024": {
       "id": "dish_024",
@@ -516,14 +517,14 @@
       "cuisine": "Indo-Chinese",
       "spice_level": "Spicy",
       "serving_info": "8 pieces",
+      "highlights": [
+        "Best Seller"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "chilli_paneer_dry.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Best Seller"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_025": {
       "id": "dish_025",
@@ -538,14 +539,14 @@
       "cuisine": "Indo-Chinese",
       "spice_level": "Medium",
       "serving_info": "Regular plate",
+      "highlights": [
+        "Best Seller"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "honey_chilli_potato.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Best Seller"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_026": {
       "id": "dish_026",
@@ -561,12 +562,12 @@
       "cuisine": "Indo-Chinese",
       "spice_level": "Medium",
       "serving_info": "10 pieces",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "veg_manchurian_dry.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_027": {
       "id": "dish_027",
@@ -582,14 +583,14 @@
       "cuisine": "Indo-Chinese",
       "spice_level": "Medium",
       "serving_info": "Regular bowl",
+      "highlights": [
+        "Best Seller"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "crispy_corn_pepper.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T17:14:15+00:00",
-      "highlights": [
-        "Best Seller"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_028": {
       "id": "dish_028",
@@ -604,14 +605,14 @@
       "cuisine": "Indo-Chinese",
       "spice_level": "Spicy",
       "serving_info": "6 pieces",
+      "highlights": [
+        "Best Seller"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "chicken_lollipop.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Best Seller"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_029": {
       "id": "dish_029",
@@ -627,14 +628,14 @@
       "cuisine": "Indo-Chinese",
       "spice_level": "Spicy",
       "serving_info": "8 pieces",
+      "highlights": [
+        "Must Try"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "dragon_chilli_chicken.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Must Try"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_030": {
       "id": "dish_030",
@@ -642,7 +643,7 @@
       "price": 420.0,
       "description": "Aromatic aged basmati rice and saffron-marinated spiced chicken slow-cooked under dum seal with fried onions, mint, and boiled egg, served with raita.",
       "dietary_type": "Non-Veg",
-      "category": "Main Course",
+      "category": "Rices",
       "ingredients": [
         "Chicken",
         "Egg",
@@ -651,12 +652,12 @@
       "cuisine": "Indian",
       "spice_level": "Medium",
       "serving_info": "Serves 2",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "hyderabadi_chicken_biryani.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_031": {
       "id": "dish_031",
@@ -664,7 +665,7 @@
       "price": 510.0,
       "description": "Fragrant Awadhi-style slow-braised tender mutton layered with kewra-scented basmati rice, caramelized onions, and whole garam masala.",
       "dietary_type": "Non-Veg",
-      "category": "Main Course",
+      "category": "Rices",
       "ingredients": [
         "Mutton",
         "Pasta / Grain"
@@ -672,12 +673,12 @@
       "cuisine": "Indian",
       "spice_level": "Mild",
       "serving_info": "Serves 2",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "lucknowi_mutton_biryani.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_032": {
       "id": "dish_032",
@@ -685,7 +686,7 @@
       "price": 410.0,
       "description": "Signature Kolkata biryani delicately perfumed with rose water and saffron, featuring juicy chicken, spiced golden potato, and a boiled egg.",
       "dietary_type": "Non-Veg",
-      "category": "Main Course",
+      "category": "Rices",
       "ingredients": [
         "Chicken",
         "Egg",
@@ -694,14 +695,14 @@
       "cuisine": "Bengali",
       "spice_level": "Mild",
       "serving_info": "Serves 1-2",
+      "highlights": [
+        "Best Seller"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "kolkata_chicken_biryani.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Best Seller"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_033": {
       "id": "dish_033",
@@ -709,7 +710,7 @@
       "price": 340.0,
       "description": "Long-grain saffron basmati rice layered with grilled paneer cubes, seasonal garden vegetables, mint, and caramelized onions, served with burhani raita.",
       "dietary_type": "Veg",
-      "category": "Main Course",
+      "category": "Rices",
       "ingredients": [
         "Paneer",
         "Mixed Veg",
@@ -718,12 +719,12 @@
       "cuisine": "Indian",
       "spice_level": "Medium",
       "serving_info": "Serves 2",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "veg_paneer_biryani.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_034": {
       "id": "dish_034",
@@ -738,14 +739,14 @@
       "cuisine": "Bengali",
       "spice_level": "Spicy",
       "serving_info": "Serves 2",
+      "highlights": [
+        "Chef's Special"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "bengali_kosha_mangsho.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Chef's Special"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_035": {
       "id": "dish_035",
@@ -760,14 +761,14 @@
       "cuisine": "Bengali",
       "spice_level": "Mild",
       "serving_info": "6 jumbo prawns",
+      "highlights": [
+        "Best Seller"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "bengali_chingri_malai.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Best Seller"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_036": {
       "id": "dish_036",
@@ -782,12 +783,12 @@
       "cuisine": "Bengali",
       "spice_level": "Mild",
       "serving_info": "2 fish steaks",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "bengali_doi_maach.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_037": {
       "id": "dish_037",
@@ -795,7 +796,7 @@
       "price": 260.0,
       "description": "Fluffy wok-tossed rice stir-fried with finely diced carrots, French beans, cabbage, spring onions, and house-made fiery Schezwan pepper sauce.",
       "dietary_type": "Veg",
-      "category": "Main Course",
+      "category": "Rices",
       "ingredients": [
         "Mixed Veg",
         "Greens",
@@ -804,14 +805,14 @@
       "cuisine": "Indo-Chinese",
       "spice_level": "Spicy",
       "serving_info": "Large bowl",
+      "highlights": [
+        "Must Try"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "schezwan_fried_rice.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Must Try"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_038": {
       "id": "dish_038",
@@ -827,12 +828,12 @@
       "cuisine": "Indo-Chinese",
       "spice_level": "Spicy",
       "serving_info": "Regular bowl",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "kung_pao_chicken.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_039": {
       "id": "dish_039",
@@ -848,12 +849,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "300 ml",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "mango_lassi.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_040": {
       "id": "dish_040",
@@ -868,14 +869,14 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "200 ml",
+      "highlights": [
+        "Must Try"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "masala_chai.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Must Try"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_041": {
       "id": "dish_041",
@@ -890,12 +891,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "320 ml",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "iced_cold_brew.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_042": {
       "id": "dish_042",
@@ -911,12 +912,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "350 ml",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "rose_falooda.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_043": {
       "id": "dish_043",
@@ -931,12 +932,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "350 ml",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "watermelon_cooler.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_044": {
       "id": "dish_044",
@@ -952,12 +953,12 @@
       "cuisine": "Indian",
       "spice_level": "Mild",
       "serving_info": "320 ml",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "aam_panna.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_045": {
       "id": "dish_045",
@@ -973,12 +974,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "350 ml",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "virgin_strawberry_mojito.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_046": {
       "id": "dish_046",
@@ -993,12 +994,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "350 ml",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "fresh_lime_soda.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_047": {
       "id": "dish_047",
@@ -1014,12 +1015,12 @@
       "cuisine": "Japanese",
       "spice_level": "None",
       "serving_info": "300 ml",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "iced_matcha_latte.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_048": {
       "id": "dish_048",
@@ -1036,12 +1037,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "Large bowl",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "greek_feta_salad.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_049": {
       "id": "dish_049",
@@ -1057,12 +1058,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "Regular bowl",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "veg_caesar_salad.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_050": {
       "id": "dish_050",
@@ -1079,12 +1080,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "Large bowl",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "chicken_caesar_salad.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_051": {
       "id": "dish_051",
@@ -1101,12 +1102,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "Regular bowl",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "quinoa_avocado_salad.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_052": {
       "id": "dish_052",
@@ -1122,12 +1123,12 @@
       "cuisine": "Indian",
       "spice_level": "Mild",
       "serving_info": "Regular plate",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "kachumber_salad.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_053": {
       "id": "dish_053",
@@ -1144,12 +1145,12 @@
       "cuisine": "Thai",
       "spice_level": "Spicy",
       "serving_info": "Regular bowl",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "thai_papaya_salad.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_054": {
       "id": "dish_054",
@@ -1166,12 +1167,12 @@
       "cuisine": "Italian",
       "spice_level": "None",
       "serving_info": "Regular plate",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "caprese_salad.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_055": {
       "id": "dish_055",
@@ -1188,12 +1189,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "Regular bowl",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "smoked_salmon_salad.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_056": {
       "id": "dish_056",
@@ -1210,12 +1211,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "Regular bowl",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "watermelon_feta_salad.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_057": {
       "id": "dish_057",
@@ -1231,12 +1232,12 @@
       "cuisine": "Japanese",
       "spice_level": "None",
       "serving_info": "8 pieces",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "california_sushi_roll.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_058": {
       "id": "dish_058",
@@ -1251,12 +1252,12 @@
       "cuisine": "Japanese",
       "spice_level": "Medium",
       "serving_info": "8 pieces",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "spicy_tuna_sushi.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_059": {
       "id": "dish_059",
@@ -1272,12 +1273,12 @@
       "cuisine": "Japanese",
       "spice_level": "None",
       "serving_info": "8 pieces",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "avocado_maki_veg.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_060": {
       "id": "dish_060",
@@ -1292,14 +1293,14 @@
       "cuisine": "Japanese",
       "spice_level": "Mild",
       "serving_info": "8 pieces",
+      "highlights": [
+        "Must Try"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "tempura_prawn_roll.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Must Try"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_061": {
       "id": "dish_061",
@@ -1316,12 +1317,12 @@
       "cuisine": "Indo-Chinese",
       "spice_level": "Medium",
       "serving_info": "6 pieces",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "veg_dim_sum.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_062": {
       "id": "dish_062",
@@ -1336,12 +1337,12 @@
       "cuisine": "Indo-Chinese",
       "spice_level": "Medium",
       "serving_info": "Regular plate",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "crispy_lotus_stem.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_063": {
       "id": "dish_063",
@@ -1357,12 +1358,12 @@
       "cuisine": "Bengali",
       "spice_level": "None",
       "serving_info": "2 pieces (West Bengal)",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "kolkata_rasgulla.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_064": {
       "id": "dish_064",
@@ -1378,12 +1379,12 @@
       "cuisine": "Bengali",
       "spice_level": "None",
       "serving_info": "1 matka (West Bengal)",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "bengali_mishti_doi.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_065": {
       "id": "dish_065",
@@ -1399,12 +1400,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "1 piece (Rajasthan)",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "rajasthani_ghewar.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_066": {
       "id": "dish_066",
@@ -1420,12 +1421,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "3 pieces (Maharashtra)",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "maharashtrian_modak.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_067": {
       "id": "dish_067",
@@ -1441,12 +1442,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "2 pieces (Uttar Pradesh)",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "gulab_jamun_rabri.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_068": {
       "id": "dish_068",
@@ -1462,12 +1463,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "4 spirals (Punjab)",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "kesar_jalebi.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_069": {
       "id": "dish_069",
@@ -1483,14 +1484,14 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "3 pieces (Karnataka)",
+      "highlights": [
+        "Chef's Special"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "mysore_pak.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Chef's Special"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_070": {
       "id": "dish_070",
@@ -1506,12 +1507,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "1 bowl (Telangana)",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "double_ka_meetha.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_071": {
       "id": "dish_071",
@@ -1527,12 +1528,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "1 bowl (Kerala)",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "kerala_palada_payasam.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_072": {
       "id": "dish_072",
@@ -1549,12 +1550,12 @@
       "cuisine": "Indo-Chinese",
       "spice_level": "Medium",
       "serving_info": "Serves 1-2",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "indo_chinese_veg_combo.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_073": {
       "id": "dish_073",
@@ -1570,12 +1571,12 @@
       "cuisine": "Indo-Chinese",
       "spice_level": "Spicy",
       "serving_info": "Serves 1-2",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "schezwan_chicken_combo.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_074": {
       "id": "dish_074",
@@ -1591,14 +1592,14 @@
       "cuisine": "Bengali",
       "spice_level": "Medium",
       "serving_info": "Complete Thali",
+      "highlights": [
+        "Chef's Special"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "bengali_nonveg_thali.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Chef's Special"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_075": {
       "id": "dish_075",
@@ -1615,12 +1616,12 @@
       "cuisine": "Bihari",
       "spice_level": "Medium",
       "serving_info": "Complete Thali",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "bihari_feast_combo.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_076": {
       "id": "dish_076",
@@ -1636,14 +1637,14 @@
       "cuisine": "Indian",
       "spice_level": "Medium",
       "serving_info": "Serves 2",
+      "highlights": [
+        "Chef's Special"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "biryani_kebab_combo.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": [
-        "Chef's Special"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_077": {
       "id": "dish_077",
@@ -1659,12 +1660,12 @@
       "cuisine": "Italian",
       "spice_level": "Mild",
       "serving_info": "Serves 1",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "italian_pasta_pizza_combo.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_078": {
       "id": "dish_078",
@@ -1680,12 +1681,12 @@
       "cuisine": "Japanese",
       "spice_level": "None",
       "serving_info": "1 Bento Box",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "japanese_bento_combo.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_079": {
       "id": "dish_079",
@@ -1702,12 +1703,12 @@
       "cuisine": "Mexican",
       "spice_level": "Medium",
       "serving_info": "Serves 1-2",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "mexican_fiesta_combo.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_080": {
       "id": "dish_080",
@@ -1722,12 +1723,12 @@
       "cuisine": "Indian",
       "spice_level": "Mild",
       "serving_info": "Complete Platter",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "south_indian_tiffin_combo.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_081": {
       "id": "dish_081",
@@ -1744,12 +1745,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "60 ml pour",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "classic_mojito.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_082": {
       "id": "dish_082",
@@ -1764,12 +1765,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "60 ml pour",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "espresso_martini.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_083": {
       "id": "dish_083",
@@ -1785,12 +1786,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "60 ml pour",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "whiskey_sour.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_084": {
       "id": "dish_084",
@@ -1806,12 +1807,12 @@
       "cuisine": "Italian",
       "spice_level": "None",
       "serving_info": "60 ml pour",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "classic_negroni.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_085": {
       "id": "dish_085",
@@ -1827,12 +1828,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "60 ml pour",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "cosmopolitan_cocktail.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_086": {
       "id": "dish_086",
@@ -1848,12 +1849,12 @@
       "cuisine": "Continental",
       "spice_level": "Mild",
       "serving_info": "60 ml pour",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "moscow_mule.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_087": {
       "id": "dish_087",
@@ -1869,12 +1870,12 @@
       "cuisine": "Italian",
       "spice_level": "None",
       "serving_info": "180 ml glass",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "aperol_spritz.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_088": {
       "id": "dish_088",
@@ -1890,12 +1891,12 @@
       "cuisine": "Mexican",
       "spice_level": "None",
       "serving_info": "60 ml pour",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "classic_margarita.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_089": {
       "id": "dish_089",
@@ -1911,12 +1912,12 @@
       "cuisine": "Continental",
       "spice_level": "None",
       "serving_info": "60 ml pour",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "mint_julep.jpg",
-      "created_at": "2026-12-04T12:14:53+00:00",
-      "updated_at": "2026-12-04T12:14:53+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_090": {
       "id": "dish_090",
@@ -1932,12 +1933,12 @@
       "cuisine": "Indian",
       "spice_level": "Medium",
       "serving_info": "Serves 2",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "chicken_butter_masala.jpg",
-      "created_at": "2026-12-04T16:18:36+00:00",
-      "updated_at": "2026-12-04T16:18:36+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_091": {
       "id": "dish_091",
@@ -1945,7 +1946,7 @@
       "price": 85.0,
       "description": "Soft, blistered clay-oven tandoori leavened flatbread brushed generously with melted butter, roasted minced garlic, and fresh coriander.",
       "dietary_type": "Veg",
-      "category": "Main Course",
+      "category": "Breads",
       "ingredients": [
         "Pasta / Grain",
         "Dairy",
@@ -1954,12 +1955,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "1 piece (sliced)",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "butter_garlic_naan.jpg",
-      "created_at": "2026-12-04T16:18:36+00:00",
-      "updated_at": "2026-12-04T16:18:36+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_092": {
       "id": "dish_092",
@@ -1967,19 +1968,19 @@
       "price": 65.0,
       "description": "Hand-stretched, paper-thin handkerchief flatbread roasted swiftly over an inverted tawa and served warm, soft, and neatly folded.",
       "dietary_type": "Veg",
-      "category": "Main Course",
+      "category": "Breads",
       "ingredients": [
         "Pasta / Grain"
       ],
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "1 folded roti",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "rumali_roti.jpg",
-      "created_at": "2026-12-04T16:18:36+00:00",
-      "updated_at": "2026-12-04T16:18:36+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_093": {
       "id": "dish_093",
@@ -1995,14 +1996,14 @@
       "cuisine": "Indian",
       "spice_level": "Mild",
       "serving_info": "Serves 2",
+      "highlights": [
+        "Chef's Special"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "paneer_butter_masala.jpg",
-      "created_at": "2026-12-04T16:18:36+00:00",
-      "updated_at": "2026-12-04T16:18:36+00:00",
-      "highlights": [
-        "Chef's Special"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_094": {
       "id": "dish_094",
@@ -2010,7 +2011,7 @@
       "price": 55.0,
       "description": "Crisp, smoky whole-wheat flatbread baked against blazing clay tandoor walls and finished with a rich glaze of salted desi butter.",
       "dietary_type": "Veg",
-      "category": "Main Course",
+      "category": "Breads",
       "ingredients": [
         "Pasta / Grain",
         "Dairy"
@@ -2018,12 +2019,12 @@
       "cuisine": "Indian",
       "spice_level": "None",
       "serving_info": "1 piece",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "butter_tandoori_roti.jpg",
-      "created_at": "2026-12-04T16:18:36+00:00",
-      "updated_at": "2026-12-04T16:18:36+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_095": {
       "id": "dish_095",
@@ -2040,14 +2041,14 @@
       "cuisine": "Indian",
       "spice_level": "Medium",
       "serving_info": "Serves 2",
+      "highlights": [
+        "Chef's Special"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "mushroom_butter_masala.jpg",
-      "created_at": "2026-12-04T16:18:36+00:00",
-      "updated_at": "2026-12-04T16:18:36+00:00",
-      "highlights": [
-        "Chef's Special"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_096": {
       "id": "dish_096",
@@ -2063,14 +2064,14 @@
       "cuisine": "Indian",
       "spice_level": "Mild",
       "serving_info": "Serves 2",
+      "highlights": [
+        "Must Try"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "dal_makhni.jpg",
-      "created_at": "2026-12-04T16:18:36+00:00",
-      "updated_at": "2026-12-04T16:18:36+00:00",
-      "highlights": [
-        "Must Try"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_097": {
       "id": "dish_097",
@@ -2086,12 +2087,12 @@
       "cuisine": "Indian",
       "spice_level": "Medium",
       "serving_info": "Serves 2",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "chole_masale.jpg",
-      "created_at": "2026-12-04T16:18:36+00:00",
-      "updated_at": "2026-12-04T16:18:36+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_098": {
       "id": "dish_098",
@@ -2099,7 +2100,7 @@
       "price": 260.0,
       "description": "Two pillowy, golden-puffed fried bhaturas served piping hot alongside spicy Punjabi chole, pickled onions, green chilli, and tangy achar.",
       "dietary_type": "Veg",
-      "category": "Main Course",
+      "category": "Combos",
       "ingredients": [
         "Mixed Veg",
         "Pasta / Grain"
@@ -2107,14 +2108,14 @@
       "cuisine": "Indian",
       "spice_level": "Medium",
       "serving_info": "2 bhature + chole",
+      "highlights": [
+        "Best Seller"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "chole_bhature.jpg",
-      "created_at": "2026-12-04T16:18:36+00:00",
-      "updated_at": "2026-12-04T16:18:36+00:00",
-      "highlights": [
-        "Best Seller"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_099": {
       "id": "dish_099",
@@ -2122,7 +2123,7 @@
       "price": 240.0,
       "description": "Soft butter-toasted leavened kulchas garnished with coriander and chilli flakes, paired with spiced tangy chole, red onions, and tamarind chutney.",
       "dietary_type": "Veg",
-      "category": "Main Course",
+      "category": "Combos",
       "ingredients": [
         "Mixed Veg",
         "Pasta / Grain",
@@ -2131,12 +2132,12 @@
       "cuisine": "Indian",
       "spice_level": "Medium",
       "serving_info": "2 kulche + chole",
+      "highlights": [],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "chole_kulche.jpg",
-      "created_at": "2026-12-04T16:18:36+00:00",
-      "updated_at": "2026-12-04T17:17:36+00:00",
-      "highlights": []
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_100": {
       "id": "dish_100",
@@ -2144,7 +2145,7 @@
       "price": 270.0,
       "description": "Iconic Kolkata cabin-style crisp golden layered paratha generously stuffed with spiced beaten egg, finely chopped onions, green chilli, and herbs, served with aloo dum.",
       "dietary_type": "Non-Veg",
-      "category": "Main Course",
+      "category": "Breads",
       "ingredients": [
         "Egg",
         "Pasta / Grain",
@@ -2153,14 +2154,14 @@
       "cuisine": "Bengali",
       "spice_level": "Medium",
       "serving_info": "1 large stuffed paratha",
+      "highlights": [
+        "Best Seller"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "mughlai_paratha.jpg",
-      "created_at": "2026-12-04T16:18:36+00:00",
-      "updated_at": "2026-12-04T16:18:36+00:00",
-      "highlights": [
-        "Best Seller"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     },
     "dish_101": {
       "id": "dish_101",
@@ -2176,14 +2177,298 @@
       "cuisine": "Bengali",
       "spice_level": "None",
       "serving_info": "2 warm pieces",
+      "highlights": [
+        "Chef's Special"
+      ],
       "is_available": true,
       "photo_mime": "image/jpeg",
       "photo_file": "bengali_rosogolla.jpg",
-      "created_at": "2026-12-04T16:18:36+00:00",
-      "updated_at": "2026-12-04T16:18:36+00:00",
-      "highlights": [
-        "Chef's Special"
-      ]
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_102": {
+      "id": "dish_102",
+      "name": "Plain Butter Naan",
+      "price": 70.0,
+      "description": "Soft, blistered clay-oven tandoori leavened flatbread brushed generously with melted white butter right out of the tandoor.",
+      "dietary_type": "Veg",
+      "category": "Breads",
+      "ingredients": [
+        "Pasta / Grain",
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "1 piece (sliced)",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "plain_butter_naan.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_103": {
+      "id": "dish_103",
+      "name": "Flaky Lachha Paratha",
+      "price": 80.0,
+      "description": "Crisp multi-layered whole-wheat spiral flatbread hand-folded with desi ghee and baked golden in the charcoal tandoor.",
+      "dietary_type": "Veg",
+      "category": "Breads",
+      "ingredients": [
+        "Pasta / Grain",
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "1 layered paratha",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "lachha_paratha.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_104": {
+      "id": "dish_104",
+      "name": "Cheese Chilli Garlic Naan",
+      "price": 120.0,
+      "description": "Pillowy tandoori naan generously stuffed with molten cheddar-mozzarella, roasted minced garlic, green chillies, and fresh herbs.",
+      "dietary_type": "Veg",
+      "category": "Breads",
+      "ingredients": [
+        "Cheese",
+        "Pasta / Grain",
+        "Dairy",
+        "Greens"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Mild",
+      "serving_info": "1 stuffed naan",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "cheese_chilli_garlic_naan.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_105": {
+      "id": "dish_105",
+      "name": "Amritsari Aloo Stuffed Kulcha",
+      "price": 110.0,
+      "description": "Crisp, flaky Punjabi tandoor-baked kulcha stuffed with spiced mashed potatoes, toasted cumin, dried pomegranate, and coriander.",
+      "dietary_type": "Veg",
+      "category": "Breads",
+      "ingredients": [
+        "Mixed Veg",
+        "Pasta / Grain",
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Mild",
+      "serving_info": "1 stuffed kulcha",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "amritsari_aloo_kulcha.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_106": {
+      "id": "dish_106",
+      "name": "Peshawari Dry-Fruit Naan",
+      "price": 130.0,
+      "description": "Fragrant royal tandoori naan delicately stuffed with crushed almonds, pistachios, golden raisins, coconut, and cardamom butter.",
+      "dietary_type": "Veg",
+      "category": "Breads",
+      "ingredients": [
+        "Pasta / Grain",
+        "Dairy",
+        "Fruits"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "1 stuffed naan",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "peshawari_naan.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_107": {
+      "id": "dish_107",
+      "name": "Missi Roti",
+      "price": 75.0,
+      "description": "Rustic Punjabi roasted gram-flour and whole-wheat tandoori flatbread seasoned with carom seeds, kasuri methi, and caramelized onions.",
+      "dietary_type": "Veg",
+      "category": "Breads",
+      "ingredients": [
+        "Pasta / Grain",
+        "Greens",
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Mild",
+      "serving_info": "1 piece",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "missi_roti.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_108": {
+      "id": "dish_108",
+      "name": "Steamed Basmati Rice",
+      "price": 160.0,
+      "description": "Fluffy, delicate long-grain aged Himalayan Basmati rice steamed to light perfection—the ideal pairing for every Indian curry.",
+      "dietary_type": "Veg",
+      "category": "Rices",
+      "ingredients": [
+        "Pasta / Grain"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "Serves 2",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "steamed_basmati_rice.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_109": {
+      "id": "dish_109",
+      "name": "Aromatic Jeera Rice",
+      "price": 195.0,
+      "description": "Long-grain aged Basmati rice gently tempered with crackling whole cumin seeds, bay leaf, desi ghee, and freshly chopped coriander.",
+      "dietary_type": "Veg",
+      "category": "Rices",
+      "ingredients": [
+        "Pasta / Grain",
+        "Dairy",
+        "Greens"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "Serves 2",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "jeera_rice.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_110": {
+      "id": "dish_110",
+      "name": "Bengali Basanti Pulao",
+      "price": 265.0,
+      "description": "Festive Kolkata golden Gobindobhog rice delicately perfumed with saffron, turmeric, desi ghee, roasted cashews, raisins, and whole garam masala.",
+      "dietary_type": "Veg",
+      "category": "Rices",
+      "ingredients": [
+        "Pasta / Grain",
+        "Dairy",
+        "Fruits"
+      ],
+      "cuisine": "Bengali",
+      "spice_level": "None",
+      "serving_info": "Serves 2",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "bengali_basanti_pulao.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_111": {
+      "id": "dish_111",
+      "name": "Kashmiri Shahi Pulao",
+      "price": 295.0,
+      "description": "Royal saffron-scented Basmati pulao tossed with toasted almonds, cashews, sweet pomegranate jewels, caramelized onions, and warm spices.",
+      "dietary_type": "Veg",
+      "category": "Rices",
+      "ingredients": [
+        "Pasta / Grain",
+        "Fruits",
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "None",
+      "serving_info": "Serves 2",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "kashmiri_shahi_pulao.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_112": {
+      "id": "dish_112",
+      "name": "Burnt Garlic Chicken Fried Rice",
+      "price": 310.0,
+      "description": "High-flame wok-tossed rice infused with crispy golden burnt garlic, tender chicken strips, diced carrots, spring onions, and dark soy.",
+      "dietary_type": "Non-Veg",
+      "category": "Rices",
+      "ingredients": [
+        "Chicken",
+        "Egg",
+        "Pasta / Grain",
+        "Greens"
+      ],
+      "cuisine": "Indo-Chinese",
+      "spice_level": "Medium",
+      "serving_info": "Large bowl",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "burnt_garlic_chicken_fried_rice.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_113": {
+      "id": "dish_113",
+      "name": "Rajma Chawal",
+      "price": 250.0,
+      "description": "Comforting North Indian combo of velvety Jammu red kidney bean curry slow-simmered with ginger-tomato masala, served over fluffy Basmati rice with pickled onions.",
+      "dietary_type": "Veg",
+      "category": "Combos",
+      "ingredients": [
+        "Mixed Veg",
+        "Pasta / Grain",
+        "Dairy"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "Full combo bowl",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "rajma_chawal.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
+    },
+    "dish_114": {
+      "id": "dish_114",
+      "name": "Chole Chawal",
+      "price": 245.0,
+      "description": "Hearty Punjabi combo pairing tangy Amritsari spiced Kabuli chickpea masala with steaming long-grain Basmati rice, laccha onions, and mint chutney.",
+      "dietary_type": "Veg",
+      "category": "Combos",
+      "ingredients": [
+        "Mixed Veg",
+        "Pasta / Grain",
+        "Greens"
+      ],
+      "cuisine": "Indian",
+      "spice_level": "Medium",
+      "serving_info": "Full combo bowl",
+      "highlights": [],
+      "is_available": true,
+      "photo_mime": "image/jpeg",
+      "photo_file": "chole_chawal.jpg",
+      "created_at": "2026-12-05T04:55:44+00:00",
+      "updated_at": "2026-12-05T04:55:44+00:00"
     }
   }
 }

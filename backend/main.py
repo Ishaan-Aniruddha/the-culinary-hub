@@ -244,7 +244,10 @@ def get_order(order_id: str) -> OrderResponse:
 @app.patch("/orders/{order_id}/status", response_model=OrderResponse, tags=["Orders"])
 def update_order_status(order_id: str, payload: OrderStatusUpdate) -> OrderResponse:
     """Update the overall fulfillment status of an order (Admin operation)."""
-    updated = order_store.update_status(order_id, payload)
+    try:
+        updated = order_store.update_status(order_id, payload)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
     if updated is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -255,7 +258,7 @@ def update_order_status(order_id: str, payload: OrderStatusUpdate) -> OrderRespo
 
 @app.post("/orders/{order_id}/items", response_model=OrderResponse, tags=["Orders"])
 def add_items_to_order(order_id: str, payload: OrderAddItemsRequest) -> OrderResponse:
-    """Add more available items to an existing order (allowed at Pending, Preparing, Ready, or Completed)."""
+    """Add more available items to an active order (allowed at Pending, Preparing, Ready, or Served)."""
     try:
         updated = order_store.add_items_to_order(order_id, payload)
     except KeyError as exc:
@@ -306,6 +309,8 @@ def update_order_item_status(
         updated = order_store.update_item_status(order_id, item_id, payload)
     except LookupError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
     if updated is None:
         raise HTTPException(

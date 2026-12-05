@@ -286,6 +286,18 @@ def _render_guest_menu_content(
 
     append_oid: Optional[str] = st.session_state.get("guest_append_order_id")
     if append_oid:
+        try:
+            target_order = fetch_order(append_oid)
+            if target_order.get("status") in ("Completed", "Cancelled"):
+                st.session_state["guest_append_order_id"] = None
+                _persist_guest_state()
+                append_oid = None
+        except MenuAPIError:
+            st.session_state["guest_append_order_id"] = None
+            _persist_guest_state()
+            append_oid = None
+
+    if append_oid:
         b_left, b_right = st.columns([3.4, 1.3], gap="small")
         with b_left:
             st.markdown(
@@ -481,7 +493,7 @@ def _render_guest_cart_tab(all_dishes_by_id: dict[str, dict[str, Any]]) -> None:
     if append_oid:
         try:
             fetched = fetch_order(append_oid)
-            if fetched.get("status") != "Cancelled":
+            if fetched.get("status") not in ("Cancelled", "Completed"):
                 append_order = fetched
             else:
                 st.session_state["guest_append_order_id"] = None
@@ -710,64 +722,75 @@ def _render_guest_ordered_live_tab() -> None:
                                 st.error(str(exc))
 
             st.markdown(build_order_total_html(order), unsafe_allow_html=True)
-            st.divider()
 
-            # Allow adding more items anytime (Pending, Preparing, Ready, or Completed)
-            add_left, add_right = st.columns([2.6, 1.3], gap="small")
-            with add_left:
-                with st.expander(f"Add More Items to {oid}", expanded=False, icon=":material/add_circle:"):
-                    if not avail_ids:
-                        st.info("No available dishes to add right now.")
-                    else:
-                        q_col1, q_col2, q_col3 = st.columns([2.6, 0.9, 1.2], gap="small")
-                        with q_col1:
-                            chosen_dish = st.selectbox(
-                                "Choose Dish",
-                                options=avail_ids,
-                                format_func=lambda did: avail_labels[did],
-                                key=f"quick_add_dish_{oid}",
-                                label_visibility="collapsed",
-                            )
-                        with q_col2:
-                            chosen_qty = st.number_input(
-                                "Qty",
-                                min_value=1,
-                                max_value=20,
-                                value=1,
-                                step=1,
-                                key=f"quick_add_qty_{oid}",
-                                label_visibility="collapsed",
-                            )
-                        with q_col3:
-                            if st.button(
-                                "Add Item",
-                                key=f"guest_quick_add_submit_{oid}",
-                                type="primary",
-                                icon=":material/add:",
-                                width="stretch",
-                            ):
-                                try:
-                                    updated = add_items_to_order(
-                                        oid,
-                                        [{"dish_id": chosen_dish, "quantity": int(chosen_qty)}],
-                                    )
-                                    st.session_state["guest_flash"] = (
-                                        f"Added more item(s) to Order {oid}! New Total: {format_price(updated['total_amount'])}."
-                                    )
-                                    st.rerun()
-                                except MenuAPIError as exc:
-                                    st.error(str(exc))
-            with add_right:
-                if st.button(
-                    "Add from Menu Card",
-                    key=f"guest_browse_append_{oid}",
-                    icon=":material/restaurant_menu:",
-                    width="stretch",
-                ):
-                    st.session_state["guest_append_order_id"] = oid
-                    _persist_guest_state()
-                    st.session_state["guest_view"] = "menu"
-                    st.rerun()
+            is_completed = order.get("status") == "Completed"
+            if is_completed:
+                table_esc = html.escape(str(order.get("table_number", "")))
+                st.markdown(
+                    f'<div class="order-closed-note">'
+                    f"Order Completed &mdash; Guests have left and Table {table_esc} is now free. "
+                    f"No further items can be added to this closed order."
+                    f"</div>",
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.divider()
+                # Allow adding more items while order is active (Pending, Preparing, Ready, or Served)
+                add_left, add_right = st.columns([2.6, 1.3], gap="small")
+                with add_left:
+                    with st.expander(f"Add More Items to {oid}", expanded=False, icon=":material/add_circle:"):
+                        if not avail_ids:
+                            st.info("No available dishes to add right now.")
+                        else:
+                            q_col1, q_col2, q_col3 = st.columns([2.6, 0.9, 1.2], gap="small")
+                            with q_col1:
+                                chosen_dish = st.selectbox(
+                                    "Choose Dish",
+                                    options=avail_ids,
+                                    format_func=lambda did: avail_labels[did],
+                                    key=f"quick_add_dish_{oid}",
+                                    label_visibility="collapsed",
+                                )
+                            with q_col2:
+                                chosen_qty = st.number_input(
+                                    "Qty",
+                                    min_value=1,
+                                    max_value=20,
+                                    value=1,
+                                    step=1,
+                                    key=f"quick_add_qty_{oid}",
+                                    label_visibility="collapsed",
+                                )
+                            with q_col3:
+                                if st.button(
+                                    "Add Item",
+                                    key=f"guest_quick_add_submit_{oid}",
+                                    type="primary",
+                                    icon=":material/add:",
+                                    width="stretch",
+                                ):
+                                    try:
+                                        updated = add_items_to_order(
+                                            oid,
+                                            [{"dish_id": chosen_dish, "quantity": int(chosen_qty)}],
+                                        )
+                                        st.session_state["guest_flash"] = (
+                                            f"Added more item(s) to Order {oid}! New Total: {format_price(updated['total_amount'])}."
+                                        )
+                                        st.rerun()
+                                    except MenuAPIError as exc:
+                                        st.error(str(exc))
+                with add_right:
+                    if st.button(
+                        "Add from Menu Card",
+                        key=f"guest_browse_append_{oid}",
+                        icon=":material/restaurant_menu:",
+                        width="stretch",
+                    ):
+                        st.session_state["guest_append_order_id"] = oid
+                        _persist_guest_state()
+                        st.session_state["guest_view"] = "menu"
+                        st.rerun()
 
 
 @st.fragment(run_every=ORDER_POLL_EVERY)

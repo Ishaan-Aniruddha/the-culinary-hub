@@ -11,6 +11,8 @@ DIETARY_TYPES: list[str] = [
 CATEGORIES: list[str] = [
     "Starters",
     "Main Course",
+    "Breads",
+    "Rices",
     "Beverages",
     "Salads",
     "Appetisers",
@@ -67,6 +69,7 @@ ORDER_STATUSES: list[str] = [
     "Pending",
     "Preparing",
     "Ready",
+    "Served",
     "Completed",
     "Cancelled",
 ]

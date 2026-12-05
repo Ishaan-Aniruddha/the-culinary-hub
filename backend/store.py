@@ -653,7 +653,7 @@ class TableBookingConflictError(ValueError):
     """Raised when a different guest tries to order for an already-booked active table."""
 
 
-ACTIVE_BOOKING_STATUSES: set[str] = {"Pending", "Preparing", "Ready"}
+ACTIVE_BOOKING_STATUSES: set[str] = {"Pending", "Preparing", "Ready", "Served"}
 
 
 def _normalize_table_key(table_number: str) -> str:
@@ -673,7 +673,9 @@ def _derive_order_status(items: list[dict[str, Any]]) -> str:
     statuses = {it.get("status", "Pending") for it in active}
     if statuses == {"Completed"}:
         return "Completed"
-    if statuses.issubset({"Ready", "Completed"}) and "Ready" in statuses:
+    if statuses.issubset({"Served", "Completed"}) and "Served" in statuses:
+        return "Served"
+    if statuses.issubset({"Ready", "Served", "Completed"}) and "Ready" in statuses:
         return "Ready"
     if "Preparing" in statuses:
         return "Preparing"
@@ -832,7 +834,7 @@ class OrderDictionaryStore:
                     )
 
     def list_booked_tables(self) -> list[dict[str, str]]:
-        """Return currently booked tables (orders in Pending, Preparing, or Ready status)."""
+        """Return currently booked tables (orders in Pending, Preparing, Ready, or Served status)."""
         with self._lock:
             booked: dict[str, dict[str, str]] = {}
             for order in self.orders.values():
@@ -875,7 +877,7 @@ class OrderDictionaryStore:
         order_id: str,
         payload: OrderAddItemsRequest,
     ) -> Optional[dict[str, Any]]:
-        """Append new Pending items to an existing order at Pending, Preparing, Ready, or Completed."""
+        """Append new Pending items to an active order (Pending, Preparing, Ready, or Served)."""
         now = _utc_now_iso()
         with self._lock:
             existing = self.orders.get(order_id)
@@ -883,8 +885,12 @@ class OrderDictionaryStore:
                 return None
             if existing["status"] == "Cancelled":
                 raise ValueError("Cannot add items to a cancelled order. Please place a new order.")
+            if existing["status"] == "Completed":
+                raise ValueError(
+                    "Cannot add items to a Completed order because the guests have already left "
+                    "and the table is closed. Please place a new order."
+                )
 
-            # If order was Completed and another guest now occupies the table, prevent a clash
             self._assert_no_table_conflict(
                 existing["table_number"],
                 existing["guest_name"],
@@ -940,6 +946,11 @@ class OrderDictionaryStore:
             existing = self.orders.get(order_id)
             if existing is None:
                 return None
+            if existing["status"] == "Completed":
+                raise ValueError(
+                    "Completed orders are closed because the guests have already left. "
+                    "Items cannot be modified or cancelled; only deleting the order record is allowed."
+                )
 
             target_item = next((it for it in existing["items"] if it["item_id"] == item_id), None)
             if target_item is None:
@@ -971,6 +982,11 @@ class OrderDictionaryStore:
             existing = self.orders.get(order_id)
             if existing is None:
                 return None
+            if existing["status"] == "Completed" and payload.status != "Completed":
+                raise ValueError(
+                    "Completed orders cannot be cancelled or reopened because the guests have "
+                    "already left and the table is free. Only deleting the record is allowed."
+                )
             # Sync non-cancelled items (or all items if cancelling) to keep per-item & order status consistent
             if payload.status == "Cancelled":
                 for item in existing["items"]:

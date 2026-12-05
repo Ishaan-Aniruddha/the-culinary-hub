@@ -142,6 +142,19 @@ def svg_category_icon(category: str, size: int = 20, color: str = "#9a3412") -> 
             '<path d="M12 9V6"/>'
             '<path d="M2 19h20"/>'
         )
+    elif key == "breads":
+        body = (
+            '<path d="M4 15c0-4.2 3.6-7.5 8-7.5s8 3.3 8 7.5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z"/>'
+            '<path d="M9 11l1.5 2.5"/>'
+            '<path d="M13.5 10.5L15 13"/>'
+        )
+    elif key == "rices":
+        body = (
+            '<path d="M4 13h16a8 8 0 0 1-16 0Z"/>'
+            '<path d="M6.5 13a5.5 5.5 0 0 1 11 0"/>'
+            '<path d="M9 5c0 1.2 1 1.8 1 3"/>'
+            '<path d="M14 5c0 1.2 1 1.8 1 3"/>'
+        )
     elif key == "beverages":
         body = (
             '<path d="M6 7h12l-1.5 13h-9L6 7z"/>'

@@ -963,6 +963,12 @@ RESPONSIVE_CSS = """
         border: 1px solid #86efac;
     }
 
+    .status-served {
+        background: #ede9fe;
+        color: #5b21b6;
+        border: 1px solid #c4b5fd;
+    }
+
     .status-completed {
         background: #f3f4f6;
         color: #374151;
@@ -973,6 +979,17 @@ RESPONSIVE_CSS = """
         background: #fee2e2;
         color: #991b1b;
         border: 1px solid #fca5a5;
+    }
+
+    .order-closed-note {
+        margin-top: 0.45rem;
+        padding: 0.45rem 0.72rem;
+        border-radius: 9px;
+        background: #f5f5f4;
+        border: 1px dashed #d6d3d1;
+        color: #57534e;
+        font-size: 0.82rem;
+        font-weight: 600;
     }
 
     .order-meta-line {

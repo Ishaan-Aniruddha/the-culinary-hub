@@ -89,14 +89,25 @@ def test_health_and_dictionary_storage():
     assert body["storage"] == "in-memory-dict"
     assert isinstance(body["environment"], str) and body["environment"]
     assert isinstance(MENU_STORE, dict)
-    assert body["dish_count"] == len(MENU_STORE) == 101
+    assert body["dish_count"] == len(MENU_STORE) == 114
 
     opts = client.get("/options")
     assert opts.status_code == 200
     options = opts.json()
     for required in ("Veg", "Non-Veg"):
         assert required in options["dietary_types"]
-    for required in ("Starters", "Main Course", "Beverages", "Salads", "Appetisers", "Desserts", "Combos", "Liquors"):
+    for required in (
+        "Starters",
+        "Main Course",
+        "Breads",
+        "Rices",
+        "Beverages",
+        "Salads",
+        "Appetisers",
+        "Desserts",
+        "Combos",
+        "Liquors",
+    ):
         assert required in options["categories"]
     for required in ("Egg", "Chicken", "Mutton", "Paneer", "Mushroom", "Greens"):
         assert required in options["ingredients"]
@@ -146,8 +157,19 @@ def test_filter_all_requested_dimensions():
     assert len(veg) > 0 and all(d["dietary_type"] == "Veg" for d in veg)
     assert len(non_veg) > 0 and all(d["dietary_type"] == "Non-Veg" for d in non_veg)
 
-    # Every requested category has at least 10 dishes
-    for cat in ("Starters", "Main Course", "Beverages", "Salads", "Appetisers", "Desserts", "Combos", "Liquors"):
+    # Every requested category (all 10 sections) has at least 10 dishes
+    for cat in (
+        "Starters",
+        "Main Course",
+        "Breads",
+        "Rices",
+        "Beverages",
+        "Salads",
+        "Appetisers",
+        "Desserts",
+        "Combos",
+        "Liquors",
+    ):
         items = client.get("/dishes", params={"category": cat}).json()
         assert len(items) >= 10, f"Expected at least 10 dishes in category {cat}, got {len(items)}"
         assert all(d["category"] == cat for d in items)
@@ -164,9 +186,18 @@ def test_filter_all_requested_dimensions():
         assert len(items) >= 1, f"Expected at least one dish for cuisine {cuisine}"
         assert all(d["cuisine"] == cuisine for d in items)
 
-    # Requested signature additions: Biryanis, Sushi, Bengali Non-Veg Mains, Indian State Desserts, Indo-Chinese, Cocktails
-    biryanis = client.get("/dishes", params={"category": "Main Course", "search": "Biryani"}).json()
+    # Requested signature additions: Biryanis/Rices, Breads, Combos, Sushi, Bengali Non-Veg Mains, Indo-Chinese, Cocktails
+    biryanis = client.get("/dishes", params={"category": "Rices", "search": "Biryani"}).json()
     assert len(biryanis) >= 4
+    combo_names = {d["name"] for d in client.get("/dishes", params={"category": "Combos", "include_photos": "false"}).json()}
+    for required_combo in ("Chole Bhature", "Chole Kulche", "Rajma Chawal", "Chole Chawal"):
+        assert required_combo in combo_names
+    bread_names = {d["name"] for d in client.get("/dishes", params={"category": "Breads", "include_photos": "false"}).json()}
+    for required_bread in ("Butter Garlic Naan", "Rumali Roti", "Butter Tandoori Roti", "Mughlai Paratha", "Plain Butter Naan", "Missi Roti"):
+        assert required_bread in bread_names
+    rice_names = {d["name"] for d in client.get("/dishes", params={"category": "Rices", "include_photos": "false"}).json()}
+    for required_rice in ("Steamed Basmati Rice", "Aromatic Jeera Rice", "Bengali Basanti Pulao", "Kashmiri Shahi Pulao", "Burnt Garlic Chicken Fried Rice"):
+        assert required_rice in rice_names
     sushi_rolls = client.get("/dishes", params={"category": "Appetisers", "cuisine": "Japanese"}).json()
     assert len(sushi_rolls) >= 5
     bengali_nv_mains = client.get(
@@ -238,7 +269,7 @@ def test_filter_all_requested_dimensions():
 
     # Metadata-only fast polling mode (include_photos=false)
     meta_only = client.get("/dishes", params={"include_photos": "false"}).json()
-    assert len(meta_only) == 101
+    assert len(meta_only) == 114
     assert all(d["photo_base64"] is None for d in meta_only)
     all_names = {d["name"] for d in meta_only}
     for required_dish in (
@@ -571,42 +602,79 @@ def test_per_item_status_add_more_items_and_pending_item_delete():
     assert body_prep["items"][0]["status"] == "Preparing"
     assert body_prep["items"][1]["status"] == "Pending"
 
-    # 5. Admin marks both items Completed -> overall order becomes Completed
-    assert client.patch(f"/orders/{oid}/items/{item1_id}/status", json={"status": "Completed"}).status_code == 200
-    done = client.patch(f"/orders/{oid}/items/{item3_id}/status", json={"status": "Completed"}).json()
-    assert done["status"] == "Completed"
+    # 5. Admin marks both items Served -> overall order becomes Served & table stays occupied
+    assert client.patch(f"/orders/{oid}/items/{item1_id}/status", json={"status": "Served"}).status_code == 200
+    served = client.patch(f"/orders/{oid}/items/{item3_id}/status", json={"status": "Served"}).json()
+    assert served["status"] == "Served"
 
-    # 6. Guest adds item 4 to the already-Completed order -> old items stay Completed, new item is Pending
-    add_during_done = client.post(
+    # Table 4 is STILL occupied while Served (another guest gets 409 Conflict)
+    clash_while_served = client.post(
+        "/orders",
+        json={
+            "guest_name": "Other Guest",
+            "table_number": "Table 4",
+            "items": [{"dish_id": d1["id"], "quantity": 1}],
+        },
+    )
+    assert clash_while_served.status_code == 409
+
+    # 6. Guest adds item 4 while order is Served -> old items stay Served, new item is Pending
+    add_during_served = client.post(
         f"/orders/{oid}/items",
         json={"items": [{"dish_id": d4["id"], "quantity": 1}]},
     )
-    assert add_during_done.status_code == 200
-    body_done_add = add_during_done.json()
-    assert len(body_done_add["items"]) == 3
-    item4_id = body_done_add["items"][2]["item_id"]
-    assert body_done_add["items"][0]["status"] == "Completed"
-    assert body_done_add["items"][1]["status"] == "Completed"
-    assert body_done_add["items"][2]["status"] == "Pending"
-    assert body_done_add["status"] == "Pending"
+    assert add_during_served.status_code == 200
+    body_served_add = add_during_served.json()
+    assert len(body_served_add["items"]) == 3
+    item4_id = body_served_add["items"][2]["item_id"]
+    assert body_served_add["items"][0]["status"] == "Served"
+    assert body_served_add["items"][1]["status"] == "Served"
+    assert body_served_add["items"][2]["status"] == "Pending"
+    assert body_served_add["status"] == "Pending"
 
-    # 7. Guest can still delete newly added Pending item 4, returning order to Completed
+    # 7. Guest can still delete newly added Pending item 4, returning order to Served
     del_item4 = client.delete(f"/orders/{oid}/items/{item4_id}")
     assert del_item4.status_code == 200
-    assert del_item4.json()["status"] == "Completed"
+    assert del_item4.json()["status"] == "Served"
 
-    # 8. Adding items to a Cancelled order is rejected
-    client.patch(f"/orders/{oid}/status", json={"status": "Cancelled"})
-    add_cancelled = client.post(
+    # 8. Admin marks order Completed (guests left) -> table is FREE, Add More & Cancel are BLOCKED, only Delete allowed
+    done = client.patch(f"/orders/{oid}/status", json={"status": "Completed"})
+    assert done.status_code == 200
+    assert done.json()["status"] == "Completed"
+    assert all(b["order_id"] != oid for b in client.get("/tables/booked").json())
+
+    # Adding more items to a Completed order is rejected (400)
+    add_completed = client.post(
         f"/orders/{oid}/items",
+        json={"items": [{"dish_id": d4["id"], "quantity": 1}]},
+    )
+    assert add_completed.status_code == 400
+
+    # Cancelling or editing a Completed order is rejected (400)
+    cancel_completed = client.patch(f"/orders/{oid}/status", json={"status": "Cancelled"})
+    assert cancel_completed.status_code == 400
+    edit_item_completed = client.patch(f"/orders/{oid}/items/{item1_id}/status", json={"status": "Cancelled"})
+    assert edit_item_completed.status_code == 400
+
+    # Only Delete is allowed on a Completed order
+    assert client.delete(f"/orders/{oid}").status_code == 200
+
+    # 9. Adding items to a Cancelled order is also rejected (400)
+    cancelled_ord = client.post(
+        "/orders",
+        json={"guest_name": "Other Guest", "table_number": "Table 4", "items": [{"dish_id": d1["id"], "quantity": 1}]},
+    ).json()
+    assert client.patch(f"/orders/{cancelled_ord['id']}/status", json={"status": "Cancelled"}).status_code == 200
+    add_cancelled = client.post(
+        f"/orders/{cancelled_ord['id']}/items",
         json={"items": [{"dish_id": d4["id"], "quantity": 1}]},
     )
     assert add_cancelled.status_code == 400
 
 
 def test_real_downloaded_photos_and_persistence_across_restart(tmp_path):
-    # All 101 real downloaded starter photos exist on disk in backend/photos/
-    assert len(SEED_PHOTO_NAMES) == 101
+    # All 114 real downloaded starter photos exist on disk in backend/photos/
+    assert len(SEED_PHOTO_NAMES) == 114
     for fname in SEED_PHOTO_NAMES:
         photo_path = PHOTOS_DIR / fname
         assert photo_path.is_file(), f"Missing downloaded photo: {photo_path}"
